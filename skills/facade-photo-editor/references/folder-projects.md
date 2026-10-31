@@ -106,7 +106,8 @@ time. There is no thumbnail cache on disk or hidden full-library image indexing.
 Ordering is live by relative filename: deletions before the cursor do not shift the
 page; new files before it appear after restarting without cursor. Numbers belong
 to the displayed browsing sequence, not permanent photo IDs. Corrupt/unsupported
-previews remain numbered slots with errors. For large RAWs/TIFFs the selected-page
-decodes can still be costly. CLI returns metadata unless `--images` is explicitly
+previews remain numbered slots with errors. RAW frames use the camera's embedded
+preview and are not developed; a large rendered TIFF or JPEG on the selected page
+can still be costly to read. CLI returns metadata unless `--images` is explicitly
 requested; MCP sends the image inline and saves the same encoded bytes once for
 local display. This temporary page artifact is not a per-photo thumbnail cache.
