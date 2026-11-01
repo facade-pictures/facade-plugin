@@ -45,3 +45,43 @@ class VisualAcceptanceTests(unittest.TestCase):
                      'At most ONE corrective',
                      'An accept with unresolved issues or an invalid/missing verdict is uncertain'):
             self.assertIn(rule, text)
+
+    def test_detailed_edge_is_a_region_before_the_first_mask(self):
+        root = asset_root()
+        text = (root / 'skills/facade-photo-editor/references/local-edits.md').read_text()
+        self.assertIn('connected component on the known side', text)
+        self.assertIn('Use a color range, polygon or per-column edge only when that shape is the region you intend.', text)
+        skill = (root / 'skills/facade-photo-editor/SKILL.md').read_text()
+        self.assertIn('follow the region-mask rule there before the first mask', skill)
+        self.assertIn("Do not place a rendered file beside the source.", skill)
+        self.assertIn("facade.exports/", skill)
+        self.assertNotIn("`~/Pictures/Facade/projects` and `~/Pictures/Facade/exports`", skill)
+
+    def test_review_observations_cannot_be_overruled_by_neutrality_or_model_votes(self):
+        text = (asset_root() / 'skills/facade-photo-editor/references/visual-acceptance.md').read_text()
+        for rule in ('Observe losses before giving a verdict',
+                     'Lower chroma or neutrality alone is not fidelity',
+                     'Do not invent a style rationale',
+                     'An accept that contradicts its own paired observations is also invalid',
+                     'explicit owner rejection takes precedence',
+                     'Do not manufacture minimum brightness changes'):
+            self.assertIn(rule, text)
+
+    def test_accept_delivers_explicit_selection_including_before(self):
+        root = asset_root() / 'skills/facade-photo-editor'
+        text = (root / 'references/visual-acceptance.md').read_text()
+        rows = [line.split('|')[1:-1] for line in text.splitlines()
+                if line.startswith('| 1 | accept |') or line.startswith('| 2 | accept |')]
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            self.assertIn('deliver preferred_revision', row[2])
+            self.assertIn('finish only a pending candidate', row[2])
+        for rule in ('On EVERY review return `preferred_revision`',
+                     'missing/null/out-of-set selection is uncertain',
+                     'no candidate offers a visible benefit, prefer before',
+                     'Already accepted: export that exact revision',
+                     'Do not call finish on a non-candidate',
+                     'Keep all evaluated alternatives'):
+            self.assertIn(rule, text)
+        self.assertIn('Do not finish the newest candidate when the reviewer selected before',
+                      (root / 'SKILL.md').read_text())

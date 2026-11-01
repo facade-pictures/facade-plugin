@@ -15,6 +15,79 @@ this checkpoint. Corrections create a new revision based explicitly on that cand
 Retain these IDs, request, review count and verdict in the handoff after compaction.
 If the baseline cannot be recovered, stop as uncertain; do not substitute original.
 
+Also retain relevant explicit owner feedback and its exact image/revision. An
+owner-rejected result stays rejected even if another agent calls it natural.
+Supply actual approved/rejected examples when available for this request, with
+their recorded scope; do not turn one scene's preference into a universal preset.
+Do not confuse a rendered RAW export with a camera JPEG, or a deliberately damaged
+test fixture with normal input. Preserve and report actual source provenance.
+
+## Use measurements for supported questions
+
+For substantial tone/color changes, inspect the fixed before and choose a small
+representative target plus a relevant protected area. Assign their roles from
+the request/image, not from material stereotypes. An already satisfactory dark
+background can be a protected anchor when lifting a face; a deliberately hazy,
+matte or shadow-recovery request may instead intend to lift it. Do not impose
+black preservation on every photograph.
+
+When measurements can resolve an uncertainty, use `inspect(measurements=true)`
+on these same regions. Record fixed boxes and mask_revision when applicable.
+Use numerical expectations only for a constraint supported by the request,
+an applicable reference or a justified diagnostic hypothesis; identify that basis.
+Do not manufacture minimum brightness changes or absolute skin/chroma intervals
+just to make a review pass. If no defensible bound exists, keep the measurements
+descriptive. `lightnessMean`/`lightnessP10` can expose an unwanted lift or closure;
+`chromaMean` can expose color loss, but neither establishes photographic quality.
+
+Consider the primary COLOR intent as well as tone when both are requested. Chroma
+magnitude cannot distinguish a yellow cast from an equally strong blue cast.
+Use `oklabAMean`/`oklabBMean` from regional `OklabMean[1:3]` for signed direction;
+`min_after`/`max_after` optionally specify an allowed resulting interval instead
+of, or alongside, delta bounds. These are Oklab units, not CIELAB. Base bounds on
+the viewed material, lighting and request; do not impose universal skin values
+or neutralize every surface. For preserving warm light, include a representative
+warm region so a tonal pass cannot hide a reversal toward cool light.
+
+When the first correction leaves a cast, do not extrapolate slider distances as
+linear. RGB WB is nonlinear, especially toward negative extremes, and strength
+also multiplies it. Use existing variants for a meaningful uncertain color
+choice, with moderate alternatives from the same base, then view/measure them.
+Do this during candidate construction; it does not add reviews or reset the
+finished-candidate review budget. A huge simultaneous control/strength jump is
+not evidence-based compensation for an insufficient first attempt.
+
+`inspect` accepts `baseline_revision` and `expectations`, each with `region`,
+`metric`, `min_delta`/`max_delta` and/or `min_after`/`max_after`, and `reason`.
+All supplied bounds must hold. Deltas are in the reported
+metric's units, candidate OUTPUT minus fixed before OUTPUT. Include both revisions
+in `revisions`; compare outputs, not each revision's separately developed source.
+Example shape (the bounds are illustrative, not a preset):
+
+```json
+{"baseline_revision":4,"revisions":[4,5],"measurements":true,
+ "regions":[{"id":"protected-wall","box":[100,100,300,300]}],
+ "expectations":[{"region":"protected-wall","metric":"lightnessMean",
+ "min_delta":-0.02,"max_delta":0.02,"reason":"Keep the already suitable wall brightness"}]}
+```
+
+The result `expectationCheck.candidates[].checks` reports before, after, delta,
+declared bounds and `met`, `violated` or `unmeasured`. These checks are deterministic
+and do not declare photographic quality. Carry the SAME expectations into both
+reviews. A violated preservation/target requirement needs correction within the
+existing review budget; unmeasured needs evidence and cannot pass. Do not silently
+loosen bounds or move boxes to pass a candidate. If an original assumption was
+wrong, explain the image/intent evidence and retain the original failed check;
+unresolved intent or failed requirements mean no acceptance. On older runtimes
+without expectations, compute and report the same deltas from inspect manually
+and disclose the missing automatic check.
+
+A wider whole-frame L p90-p10 is not proof of better contrast: global exposure can
+increase that spread while lifting deep background tones into a veil. Review
+absolute dark-tone placement, midtone separation and subject/background balance
+on the ordinary full image as well as these anchored measurements. Native detail
+checks for noise/halos do not test global tonal construction.
+
 Use existing `facade_view` comparison images and matching `crops` for local work.
 Show before and candidate with the same scale, delivery and rendering settings;
 no independent brightness/color normalization. Geometry changes are not registered
@@ -28,11 +101,44 @@ Use an existing clean host context with image viewing/delegation if available;
 otherwise explicitly perform **self-review**, never call it independent review.
 No new harness, provider integration or backend model call is required. Give a
 separate reviewer only this instruction, actual before/candidate images, the
-verbatim request and constraints, an actual reference only if supplied for this
-request, and optionally a short useful summary of existing measurements. Do not
-send the editor's rationale or claims that the candidate is good. On review 2,
+verbatim request and constraints, relevant explicit owner feedback and actual
+examples supplied for this request. Do not send the editor's rationale, recipe,
+success claims or measurement pass flags before the visual comparison. On review 2,
 also show the saved first_candidate with an unambiguous label. The reviewer must
 actually view every required image; missing images or reviewer errors mean uncertain.
+
+### Observe losses before giving a verdict
+
+First compare the actual images and record brief paired observations, before
+consulting measurements or deciding which is better. For each applicable aspect
+mark improved, preserved, regressed or uncertain and identify visible evidence:
+
+- Subject midtones and modeling: eyes, cheeks, mouth and neck retain readable
+  form and separation; darkness is not automatically depth, and brightness is
+  not automatically improvement.
+- Color relationships: skin, lips, hair, clothing and illuminated surroundings
+  retain meaningful differences. Removing a cast must not turn these into a
+  uniformly gray/brown palette. Lower chroma or neutrality alone is not fidelity.
+- Light character: preserve requested warm/cool illumination and separation of
+  key light, fill and shadows. A dim frame with a small warm highlight is not
+  sufficient evidence that the original evening illumination survived.
+- Relevant texture, edges and protected content, at an appropriate viewing scale.
+
+Assess these relative to the source and applicable owner examples, not fixed skin
+colors or a universal amount of contrast/saturation. A requested monochrome,
+muted palette or silhouette can justify those changes; an ordinary natural-color
+correction does not implicitly authorize them. Do not invent a style rationale
+after observing a regression. For natural-color work, newly muddy/gray skin,
+collapsed warm color differences or closed subject midtones are regressions to
+resolve, not qualities to praise as restrained, cinematic or moody.
+
+Then compare the observations with the requested result. Improvement in one
+aspect cannot cancel substantial regression in another. If the evidence says
+the face is gray/muddy or has lost readable form, an accept verdict cannot ignore
+that observation; correct it or explain an explicit user intent that requires it.
+When no candidate is an improvement, prefer the preserved before and report the
+gap. Do not force a winner or call a merely less-bad candidate a finished photo.
+Measurements may subsequently test a specific observation, never replace it.
 
 Judge the requested visible outcome, not a universal beautiful photograph.
 For each substantial requirement distinguish met, too_weak, excessive,
@@ -48,16 +154,24 @@ Describe the visual problem and desired correction; the editor chooses tools and
 parameters. Return at most TWO substantial issues across unmet and regressions:
 
 ```json
-{"decision":"revise","unmet":[{"requirement":"Noticeably darker mood","status":"too_weak","evidence":"The bright wall on the right still dominates the frame"}],"regressions":[],"next_change":"Subdue the wall more while preserving the face and lights"}
+{"decision":"revise","preferred_revision":null,"observations":[{"aspect":"subject midtones","change":"preserved","evidence":"Face remains readable"},{"aspect":"color relationships","change":"regressed","evidence":"Warm cheek, lips and cream fabric now share a dull gray-brown cast"}],"unmet":[],"regressions":[{"issue":"Lost natural color differentiation","evidence":"Cheek, lips and fabric look muddy compared with before"}],"next_change":"Restore those color differences while retaining the intended tone change"}
 ```
 
 `decision` is accept, revise or uncertain. `unmet[].status` is too_weak, excessive,
 wrong_direction or uncertain; met requirements need no entry. Regressions contain
 an issue and observable evidence. For accept use empty lists and null next_change.
 For uncertain describe the missing evidence, not invented visual defects. No
-confidence numbers or long critique. On review 2 identify the preferred candidate
-by its supplied revision ID (first or corrected); newer is not automatically better.
+confidence numbers or long critique. On EVERY review return `preferred_revision`:
+one of the supplied numeric revision IDs, including the fixed before, or null if
+none can be selected. Accept requires a reviewed, explicitly selected revision;
+missing/null/out-of-set selection is uncertain. Accept means the selected image
+meets the request, not that the newest edit improved it. When before already meets
+the request and no candidate offers a visible benefit, prefer before. On review 2
+the first and corrected candidates also remain eligible; newer is not automatically better.
 An accept with unresolved issues or an invalid/missing verdict is uncertain.
+An accept that contradicts its own paired observations is also invalid. Several
+agreeing model reviewers are not independent evidence of photographic correctness;
+explicit owner rejection takes precedence over model votes and numerical passes.
 
 ## Bounded transitions
 
@@ -65,10 +179,10 @@ Follow this table; review count is per user request, never reset after a correct
 
 | Review | Verdict | Action |
 | --- | --- | --- |
-| 1 | accept | Stop editing; finish the reviewed first candidate. |
+| 1 | accept | Stop editing; deliver preferred_revision using the selection rules below; finish only a pending candidate. |
 | 1 | revise | Make ONE targeted correction, save a new candidate, then review 2. |
 | 1 | uncertain/error/missing images | Preserve candidates; stop automatic edits; disclose uncertainty; no acceptance. |
-| 2 | accept | Stop editing; finish the explicitly selected reviewed candidate. |
+| 2 | accept | Stop editing; deliver preferred_revision using the selection rules below; finish only a pending candidate. |
 | 2 | revise | Preserve both; stop; report the remaining gap; no acceptance. |
 | 2 | uncertain/error/missing images | Preserve both; stop; disclose uncertainty; no acceptance. |
 
@@ -79,6 +193,23 @@ Review 2 compares before, first_candidate and corrected candidate: retain the fi
 if correction is worse. It may be accepted only if review now finds it meets the
 request; otherwise leave it saved without declaring success. uncertain/error is
 never accept. Existing saved revisions preserve incomplete work without finish.
+
+### Deliver the selected revision
+
+Resolve the selected revision's status from current state; do not silently replace
+it with first_candidate, the latest candidate or original. This also applies when
+the selected revision is the fixed before:
+
+- Pending candidate: `finish(revision=preferred_revision)` accepts and exports it.
+- Already accepted: export that exact revision; do not call finish or create a
+  no-op candidate to manufacture a change. Record the review in the handoff and,
+  if persistence is needed, an existing brief audit comment.
+- Historical, neither pending nor accepted: `decide(action="restore",
+  revision=preferred_revision)` preserves history and returns a new accepted copy;
+  export that returned revision. Do not call finish on a non-candidate.
+
+Keep all evaluated alternatives. If before wins, say that no beneficial edit was
+established and deliver the preserved rendering; do not describe it as an improvement.
 
 Persist a concise verdict and IDs in the existing finish/decide comment when
 accepting. When stopping without acceptance, keep the report and saved IDs in the
@@ -101,8 +232,9 @@ combine it with this checkpoint rather than launching another improvement loop.
    comparison but bounds the entire sheet; separate frames retain more detail.
 3. `facade_inspect(project, revisions=[before, candidate], measurements=true,
    regions=[{"id":"frame","box":[0,0,WIDTH,HEIGHT]}])` measures the same whole
-   source frame. Add a relevant local box if helpful, keeping boxes/mask_revision
-   fixed. WIDTH/HEIGHT are oriented-source dimensions, not preview dimensions.
+   source frame. For tone/color work include useful target/protected regions;
+   include expectations only when justified above. Keep boxes/mask_revision fixed. WIDTH/HEIGHT are
+   oriented-source dimensions, not preview dimensions.
    Read `images[].regions[].measurement.output.summary` for each revision:
    lightnessMean (Oklab L), tonalContrastP90P10 (L distribution spread), chromaMean
    (mean OKLCh C), nearBlackPct/nearWhitePct (all display RGB channels <=.01 or

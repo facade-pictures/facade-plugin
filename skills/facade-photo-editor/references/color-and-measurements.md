@@ -102,6 +102,17 @@ denser; folds remain distinct; face unchanged; strongest reflection still needs
 review." Measurements verify changes, not photographic quality. Recheck a named
 problem at matching framing/scale before calling it resolved.
 
+For supported diagnostic questions, use the regional expectations in
+[visual acceptance](visual-acceptance.md); do not invent acceptance thresholds
+when the brief/reference supplies no defensible bound. `inspect` compares candidate outputs
+against the explicit numeric `baseline_revision` and reports delta-bound failures
+in `expectationCheck`. A global tonal-spread increase can coexist with an unwanted
+lift of a dark background; preserve/check a representative anchor independently.
+For color direction use `oklabAMean`/`oklabBMean` with signed delta bounds or
+`min_after`/`max_after`; all supplied bounds must hold. Lightness/chroma magnitudes
+can pass even when a warm cast reverses to cold. Choose regions and intervals
+from the actual illumination/brief; no universal skin or material target.
+
 ## Background
 
 Adapted principles, not transferable settings:

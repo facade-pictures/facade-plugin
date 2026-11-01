@@ -7,6 +7,10 @@ tiles are useful for inspection and measurements; they are not object boundaries
 
 Coordinates are normalized to the oriented original: [0,0] top left, [1,1] bottom right. Brush radius is a fraction of the image short edge. A single point paints a soft circle; a short list paints a stroke. It does not identify an object. Use existing procedural/raster masks for boundaries that cannot be represented honestly by soft coverage.
 
+A boundary the picture already has is a region, not a simplified outline. Build the mask as the connected component on the known side of that edge: it touches the frame or a visible seed, it grows only while pixels stay on that side, enclosed holes are filled, and the result is stored as a raster. Then look at the most concave part of the boundary at a scale where a missed pocket would read as a flat patch of the other grade. A downscaled full frame hides that pocket.
+
+A color range measures distance to a sample. Where the pale part of the region and the near part of its neighbor overlap, one tolerance either spills across the edge or leaves holes, and the inverted mask paints those holes with the other grade. A polygon is a few straight chords with a small vertex cap; a chord across a gap is a wedge of the other color, and more vertices up to the cap do not close it. One edge position per column or row fills everything past a protrusion or a thin mark. Use a color range, polygon or per-column edge only when that shape is the region you intend.
+
 For an object boundary, `facade_segment` is another optional mask producer. Discover
 `facade_capabilities(path="requests/segment")`; supply a stable `mask_id`, include/
 exclude points and an optional box in oriented **uncropped source** coordinates,

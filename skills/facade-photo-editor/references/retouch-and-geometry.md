@@ -18,7 +18,7 @@ content; leaving an intentional feature alone is a valid result.
 | Texture is intact; a light/dark patch disrupts the desired tone | Soft masked exposure/curves (dodge & burn) | Preserve form and natural large light transitions |
 | Tone/texture are intact; local color is unwanted | Local color correction | Read [light and materials](photographic-finish.md); avoid replacing good texture |
 | Red flash reflex in a pupil | `red_eye` | Iris, catchlight, eyelid and glasses |
-| Objectionable distributed sensor noise | Consider `neural_denoise` | Fine texture, grain and missed-focus limits |
+| Objectionable distributed sensor noise | Read [noise reduction](grain.md); choose `denoise` or `neural_denoise` | Same native before/after crops of smooth areas and protected texture |
 | A mark, grain or unevenness serves the brief | No repair | Do not manufacture work to complete a routine |
 
 For tonal repair, [local light](local-light.md) and [local edits](local-edits.md)

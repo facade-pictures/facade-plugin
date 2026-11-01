@@ -11,7 +11,7 @@ Set `review_artifacts=true` on `facade_edit` to receive the same automatic revie
 3. Inspect an additional relevant smooth field and a strong edge if the nominated crops miss them: sky, walls, skin, shadow gradients, lights, silhouettes or mask transitions. Look for blocks/banding, halos, unnatural texture and seams. Mask overlays show coverage, not the photograph's quality.
 4. If a defect is visible, try a small reversible change that tests its cause. A signal locates a symptom; it does not identify the guilty operation. Compare with the same reference and crop, retaining the intended contrast, texture and mood.
 
-`blockiness_growth`, `detail_growth`, `edge_neighborhood_change` and `mask_boundary` nominate locations, not confirmed defects. Real texture, grids, stronger edges and deliberate grain can trigger them. Scores are not confidence or quality; no leads is not a pass. Do not automatically denoise, reduce contrast or revert a strong treatment just to reduce scores.
+`blockiness_growth`, `detail_growth`, `edge_neighborhood_change`, `mask_boundary` and `unexpected_transition` nominate locations, not confirmed defects. Real texture, grids, stronger edges and deliberate grain can trigger them. Scores are not confidence or quality; no leads is not a pass. Do not automatically denoise, reduce contrast or revert a strong treatment just to reduce scores.
 
 ## Exact recheck
 
@@ -31,6 +31,6 @@ Recover only missing regions/modes after context loss, while retaining a
 whole-frame review of the final result. An interrupted edit may have committed;
 read state before repeating the mutation.
 
-The native block scan checks only 4/8/16-pixel periodic structure; detail/edge analysis uses an overview. It can miss defects already present in the reference, other block sizes, color-only problems and semantic retouch errors. Diagnostic views precede export compression and do not inspect a CMYK proof. Review the actual exported file if compression is a concern; use `facade_proof` for print.
+The native block scan checks only 4/8/16-pixel periodic structure; detail, edge and unexpected-transition analysis use an overview. `unexpected_transition` is a sharp luma or chroma break the source did not have in that channel. Existing texture, a smooth grade and defects already in the source are outside it. It can still miss other block sizes, a smooth wrong color and semantic retouch errors. Diagnostic views precede export compression and do not inspect a CMYK proof. Review the actual exported file if compression is a concern; use `facade_proof` for print.
 
 If the connected runtime lacks `facade_diagnose`, inspect the same whole-frame and native risk regions with `facade_view`, disclose the missing automatic nomination, and do not claim that diagnostics ran. A skill on disk does not update an already-connected MCP server.
