@@ -1,19 +1,12 @@
 # Installation
 
-This repository is for local development and review. Public installation instructions will be
-published after the backend distribution and each host workflow are accepted.
-
-The intended sequence is:
-
-1. Install the Façade agent plugin through a supported host.
-2. Ask the agent to check whether Façade tools are available.
-3. If the backend is missing, visit [facade.pictures](https://facade.pictures).
-   Use only an available official release for the stated macOS and architecture.
-   A website link does not establish that a signed download is already available.
-4. Install the signed and notarized macOS application when that release exists.
-5. Use the application's documented connection flow for the chosen host.
-6. Start a new chat or reload the host as instructed, then verify a read-only
-   Façade capabilities response before editing a photograph.
+For the time-limited Codex alpha on Apple Silicon, check
+[availability and instructions](https://facade.pictures/install). When open,
+the separate download includes the editor and generates the local Codex plugin
+with its MCP connection. Use the published checksum and the included installer.
+The alpha has a shared editing deadline. Viewing and exporting existing projects
+remain available afterward. The alpha archive is separate from any future
+signed desktop release.
 
 Downloads, installation and connection changes need the user's authorization.
 This plugin contains no downloader, installer, background service or lifecycle

@@ -9,6 +9,14 @@ use its compact read-only response to confirm that the connection responds.
 Do not create a project, render a photograph or launch another MCP process to
 test setup. Use the installed photographic skill for subsequent editing.
 
+For an explicit request to install or update the macOS Apple Silicon Codex
+alpha, read the [official instructions](https://facade.pictures/install.txt)
+even if this chat already has tools. Check availability first. Use only the
+official verified archive and its Codex setup flow with the user's authorization.
+Respect closed enrollment, the editing deadline and macOS security prompts.
+For an expired alpha, help view or export existing work. Do not retry edits.
+Do not start a download for ordinary diagnostics.
+
 If the tools are absent, read [installation](../../docs/installation.md). Direct
 the user to [facade.pictures](https://facade.pictures) for official availability
 and download information. Do not invent a release URL or claim a signed release
@@ -19,7 +27,7 @@ For an existing installation, use the app's Help/support context to obtain the
 exact runtime path and version. If local command execution is available, invoke
 that known executable with the single `doctor` argument as a read-only check.
 Do not search the whole disk, choose the newest directory by sorting version
-names, run a downloader, modify PATH or rewrite host configuration. A failed
+names, run an unsolicited downloader, modify PATH or rewrite host configuration. A failed
 doctor or missing executable is a setup problem, not permission to rebuild the
 backend from source.
 
