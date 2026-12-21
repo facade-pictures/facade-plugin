@@ -91,10 +91,11 @@ creative decisions with the photographer. Use the same scope at review.
 
 State the desired visible result, what must be preserved, and any consequential uncertainty. Infer these from the request; clarify only ambiguity that changes the treatment. Distinguish user constraints from your assumptions. Genre, skin, snow, grain or deep shadows do not prescribe a correction. A broad artistic request can support coordinated changes; a narrow repair does not imply a new look. Leaving a successful area unchanged is valid.
 
-For substantial tone/color work, read [visual acceptance](references/visual-acceptance.md)
-before editing. Identify the wanted change and the source's successful light,
-color and subject relationships. Carry forward relevant explicit owner feedback,
-including rejected results; do not let a new reviewer silently overrule it.
+On the starting frame [predict](references/visual-acceptance.md#freeze-the-inputs)
+how light and color should travel from the accent through a transition to a
+quieter area. Save the locations and what must stay unchanged before editing.
+Carry forward explicit owner feedback, including rejected results.
+Do not let a new reviewer silently overrule it.
 Use measurements for a concrete uncertainty or an actually supported constraint,
 not invented numerical skin/color targets. Less saturation, a neutral cast or
 deeper blacks are not evidence of a more natural photograph. Compare what the
@@ -186,8 +187,9 @@ For side-by-side presentation, use `facade_view(layout="comparison", revisions=[
 
 For creative work compare the candidate to another real treatment in
 addition to the task-start before. Follow the [blind reading](references/treatment-comparison.md#blind-reading).
-Record each first impression separately, compare the same places both ways
-and recheck the preferred photo alone. Either, both or neither can be ready.
+Read the starting frame first. Judge each treatment alone against that frame,
+check for a loss common to both and only then rank. Both can fall short.
+Say when the difference disappears at normal size.
 Preserve the review budget. No alternative is needed for an exact user
 selection or a purely technical operation without creative latitude.
 
@@ -201,8 +203,10 @@ Check for missed coverage as well as visible brush edges.
 
 On runtimes returning `visualEvidenceIds`, first approval of every image
 requires [visual_review](references/visual-acceptance.md#first-approval-checklist).
-Describe how the key surfaces would feel to a viewer before revealing the
-source. Compare that impression against the original and the intended change.
+Describe how the key surfaces would feel before showing diagnostic views.
+When `visualRelationships` is present, record [visual_review.relationships](references/visual-acceptance.md#light-and-color-relationships).
+Revisit the predicted places. Check interior modeling even in B&W,
+color strength versus brightness and sufficiency at normal size.
 When `visualMaterial` is present, record [visual_review.material](references/visual-acceptance.md#physical-appearance).
 Keep IDs for the fixed before, selected revision and alternative from separate
 unmarked whole frames with matching delivery. Reuse matching previews.
@@ -219,13 +223,13 @@ version is clearly preferable.
 
 After the first finished visual candidate, follow [visual acceptance](references/visual-acceptance.md): actually view fixed before and candidate against the verbatim request and constraints. Use an existing clean host reviewer context if available, otherwise explicit self-review. Every review explicitly selects preferred_revision, including the fixed before when edits offer no visible benefit. Accept ends editing and delivers that selected revision; revise permits only one targeted correction and one re-review including the preserved first candidate; uncertain or reviewer failure stops without acceptance. This checks sufficiency of the requested effect as well as regressions, not merely successful operations.
 
-Begin the review with the unmarked small photograph. Record the first read and
+Start each reading with the unmarked small photograph. Record the first read and
 ask whether a brush shape is recognizable before revealing overlays.
 For RAW, then use `facade_raw_review` on the exact final revision and delivery.
-Record a separate judgment of the ungraded foundation and the residual
-effect at viewing size. When the alternative uses another development,
-check both and retain its RAW evidence too. A preferred atmosphere cannot
-excuse an avoidable loss that remains visible and conflicts with the brief.
+Compare development and each result directly with the available camera
+reference. Judge residual tone and color independently at viewing size.
+When developments differ, inspect both and retain both RAW IDs. A preferred
+atmosphere cannot excuse a visible loss that conflicts with the brief.
 Even global edits require `raw_review` notes on first approval. An unwanted
 veil, flattened HDR look or color shift blocks acceptance. For masked
 adjustments, also use `facade_local_review` on the exact revision and delivery. Inspect

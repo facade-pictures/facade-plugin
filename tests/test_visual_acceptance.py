@@ -63,14 +63,35 @@ class VisualAcceptanceTests(unittest.TestCase):
         refs = asset_root() / 'skills/facade-photo-editor/references'
         guide = (refs / 'treatment-comparison.md').read_text()
         self.assertLess(guide.index('Read separately'), guide.index('Compare in both directions'))
-        self.assertLess(guide.index('Separate preference and readiness'), guide.index('## Return to the source'))
+        self.assertLess(guide.index('## Return to the source'), guide.index('Separate preference and readiness'))
         self.assertIn('fixed task-start before', guide)
         contract = (refs / 'visual-acceptance.md').read_text().split('### Treatment comparison at approval')[1]
         for field in ('visual_review.comparison', 'revision', 'evidenceId', 'selectedRead', 'otherRead',
-                      'difference', 'tradeoff', 'preference', 'impact', 'constraint', 'control'):
+                      'otherReadiness', 'shared', 'sharedImpact', 'difference', 'tradeoff',
+                      'preference', 'impact', 'constraint', 'control'):
             self.assertIn(f'`{field}`', contract)
         self.assertIn('kind="pair"', contract)
         self.assertIn('kind="fixed"', contract)
+
+    def test_blind_review_requires_a_source_prediction_and_shared_check_before_ranking(self):
+        skill = asset_root() / 'skills/facade-photo-editor'
+        refs = skill / 'references'
+        blind = (refs / 'treatment-comparison.md').read_text().split('## Blind reading')[1]
+        stages = ['Predict from before', 'Read separately', 'Compare in both directions',
+                  'Test for shared failures', 'Separate preference and readiness']
+        self.assertEqual(stages, sorted(stages, key=blind.index))
+        for rule in ('away from the accent', 'including in B&W', 'color strength',
+                     'provisional brief and craft verdict', 'difference disappears',
+                     'each finished frame directly', 'shared weak foundation',
+                     'both treatments needing work'):
+            self.assertIn(rule, ' '.join(blind.split()))
+        entry = (skill / 'SKILL.md').read_text()
+        self.assertIn('(references/visual-acceptance.md#light-and-color-relationships)', entry)
+        contract = (refs / 'visual-acceptance.md').read_text()
+        section = contract.split('### Light and color relationships')[1].split('### Physical appearance')[0]
+        for field in ('visualRelationships', 'visual_review.relationships', 'prediction', 'outside',
+                      'modeling', 'density', 'strength', 'impact', 'harmful', 'uncertain'):
+            self.assertIn(f'`{field}`', section)
 
     def test_checkpoint_reaches_every_host_with_bounded_transitions(self):
         root = asset_root()
@@ -191,8 +212,11 @@ class VisualAcceptanceTests(unittest.TestCase):
             self.assertIn(rule, ' '.join(section.split()))
         example = json.loads(section.split('```json')[1].split('```')[0])
         notes = example['raw_review']
+        self.assertIn('`stageImpacts`', section)
         self.assertEqual(set(notes), {'evidenceId', 'foundation', 'residual', 'impact',
-                                      'tone', 'color', 'intent', 'unresolved'})
+                                      'tone', 'toneImpact', 'color', 'colorImpact', 'intent', 'unresolved'})
+        self.assertEqual(notes['toneImpact'], 'recovered')
+        self.assertEqual(notes['colorImpact'], 'preserved')
         self.assertIs(notes['unresolved'], False)
         self.assertEqual(notes['evidenceId'], 'COPY_RETURNED_ID')
         for field in ('tone', 'color', 'intent', 'foundation', 'residual', 'impact'):

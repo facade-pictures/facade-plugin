@@ -16,7 +16,7 @@ They contain the same editing and setup skills plus the matching host notes.
 No code or assets are fetched while generating a package.
 
 Since 29 October 2026 the thin package and source manifests use the same
-release version as the application: 0.3.16. Bump them together, including releases
+release version as the application. Bump them together, including releases
 that change only one repository. Generated plugin versions follow that release.
 The package-format counter remains independent. A matching generated package does
 not prove a live connection or user-visible previews. Future standalone public

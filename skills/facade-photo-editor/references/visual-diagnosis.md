@@ -21,21 +21,23 @@ Work from scene to detail and back to the intended viewing size.
 3. **Light and form.** Follow one surface from highlight through a turning
    midtone into shadow. Compare it with an adjacent surface under that
    light. Look for contact, reflected fill, falloff and separation of planes.
-   Local contrast reveals texture. Large tonal differences describe form.
-   Strong pores or mortar lines can coexist with a flat face or a flat room.
+   Follow smaller steps inside the lit side and inside the shade. If
+   almost all the change now falls at one border, the form can look flat
+   even with more texture and a wider tonal range.
 4. **Color.** Separate lightness, hue and chroma. Compare two materials in
    one light, then one material across two lights. Name the dominant field,
    accent and a useful reference such as a cloth lit by the same window.
-   Small saturated areas carry weight. Judge the accent beside its surround,
-   then in a matched crop. A warmer wall can make unchanged skin read cooler.
-   If in doubt, measure those same spots before correcting the skin.
+   Judge the accent beside its surround, then in a matched crop. A lift
+   can improve visibility yet dilute the color, even at similar chroma.
+   A warmer wall can make unchanged skin read cooler. Check the relationship
+   at normal size before changing either surface.
 
 ## Find problems the examples miss
 
-After the unaided reading, predict what should change, what must stay
-intact and what depends on the changed area. Removing a lamp affects its
+On the starting frame predict what should change, what must stay intact
+and what depends on the changed area. Removing a lamp affects its
 reflection. Shifting a wall's hue can change the perceived color of a hand.
-Trace those relationships out of the edited area, including negative space.
+After the unaided reading, trace those relationships beyond the edit.
 Sweep the frame in both directions. Look for unexplained changes outside
 the target and for places **inside** it where the expected change is absent.
 Follow lines, gradients and repeated textures through the edit. Compare
@@ -109,9 +111,9 @@ coverage before increasing strength. Recheck the effect after the repair.
   silhouette, spacing and edge contrast. Preserve an intentional merger
   when it strengthens the shape. For a grayscale source start from values.
 - Place the largest black and white areas and the brightest small accent.
-  Follow the midtones that model the subject. Judge where detail matters
-  and where solid black or paper white serves the picture. Do not demand
-  both endpoints or an evenly filled histogram.
+  Compare interior midtone changes with the edge of the shadow. A
+  detailed print can still lose the sense of volume. Judge where solid
+  black or paper white serves the picture. Do not demand both endpoints.
 - Check channel mixing for glowing skin, dark lips, seams, sky noise and
   tonal reversals. Check grain against texture at delivery size. For neutral
   output inspect shadows, midtones and highlights for residual color. For

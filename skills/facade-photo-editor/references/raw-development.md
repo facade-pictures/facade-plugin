@@ -14,10 +14,12 @@ Open every returned image. This read-only comparison keeps the framing fixed.
 Follow the stage labels and compare the same surfaces at the same scale.
 Before considering any creative result, record a short foundation finding.
 Follow light into shade on two separated surfaces, including one outside
-the main accent when possible. Check color separation independently from
-brightness. Fine detail can survive a loss of volume. Retain the locations
-for the final review. When in doubt compare another plausible development
-with framing, WB, exposure and other unrelated settings held fixed. Record
+the main accent when possible. Match landmarks from center to edges by
+content. Displaced contours can make a comparison sample different details.
+Check color density and hue independently from brightness. Fine detail can
+survive a loss of volume. Retain the locations for the final review.
+When in doubt compare another plausible development with framing,
+WB, exposure and other unrelated settings held fixed. Record
 any confounds. This check is part of development, with no extra review pass.
 
 On create or state, check `processingContext.rawDevelopment.acceptedBaseline`
@@ -33,7 +35,8 @@ an unsuccessful camera fit. A deliberate `neutral_requested` is a separate choic
   gray, the lit side dull, or distinct hues converge? A veil can already be
   present here, even if an edit later improves this version.
 - **Current result.** Which changes appear only after the photographic edits?
-  If the development has good separation, check what the later edits changed.
+  Compare it directly to the available camera rendering too. Even two
+  developments can have the same residual loss of depth or color.
   Check the saved reference and fallback reason after looking at the images.
   Fit statistics describe the rendering and cannot certify a photograph.
 

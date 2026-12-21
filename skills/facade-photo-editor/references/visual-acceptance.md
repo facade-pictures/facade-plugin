@@ -17,6 +17,14 @@ this checkpoint. Corrections create a new revision based explicitly on that cand
 Retain these IDs, request, review count and verdict in the handoff after compaction.
 If the baseline cannot be recovered, stop as uncertain; do not substitute original.
 
+Before viewing any treatment, use the unmarked starting frame to predict
+how light and color should relate across the picture. Name the accent,
+a transition and a quieter place beyond it. What should change and what
+should resist the change, given the surfaces, direction of light and brief?
+In a simple or abstract frame use the available gradients or intervals.
+Retain this short prediction for both reviews. Revisit the same places
+by content if framing changes.
+
 Also retain relevant explicit owner feedback and its exact image/revision. An
 owner-rejected result stays rejected even if another agent calls it natural.
 Supply actual approved/rejected examples when available for this request, with
@@ -101,15 +109,14 @@ responses are not visual input. Reuse already visible exact-revision images.
 
 Use an existing clean host context with image viewing/delegation if available;
 otherwise explicitly perform **self-review**, never call it independent review.
-No new harness, provider integration or backend model call is required. Give a
-separate reviewer the [blind reading](treatment-comparison.md#blind-reading), actual candidate images, the
-verbatim request and constraints, relevant explicit owner feedback and actual
-examples supplied for this request. Do not send the editor's rationale, recipe,
-success claims or measurement pass flags before the visual comparison. On review 2,
-also show the saved first_candidate with a neutral label. Keep the revision
-mapping with the editor. Record the separate first reads and the pair before
-showing the before image and the diagnostic views. Resolve neutral labels to
-numeric revisions in the final record. The reviewer must
+Give a separate reviewer the [blind reading](treatment-comparison.md#blind-reading)
+through the end of that guide, the verbatim request, constraints and relevant
+owner decisions. Show the fixed before first for their own prediction. Then
+show the treatments one at a time with neutral labels. On review 2,
+also show the saved first_candidate. Keep the revision mapping, recipe,
+editor's prediction, rationale and diagnostics out of the first reads.
+Check each frame against before and test for shared losses before ranking.
+Resolve labels to numeric revisions in the final record. The reviewer must
 actually view every required image; missing images or reviewer errors mean uncertain.
 
 ### First read without overlays
@@ -172,20 +179,20 @@ recipe. Compare the camera preview when available, the selected development
 alone and the result at matching scale. Keep comparing with the fixed `before`.
 The camera and development views are diagnostic only and cannot win selection.
 
-Record a foundation judgment before discussing the creative outcome. Trace
-two separated surfaces, including one outside the main light accent when
-possible. Check if form survives even where individual details are present.
-When the pair uses different RAW developments, inspect the other treatment's
-`raw_review` too, using matching delivery. If they share one development,
-check for a shared fault. An extra development is useful when the starting
-rendering is in doubt, not a requirement for every pair.
+Judge each distinct development first. If they differ, inspect the other
+treatment's `raw_review` too at matching delivery. Compare each finished
+treatment directly to the available camera rendering, even if both use
+the same foundation. Match actual features on two separated surfaces,
+one away from the main accent when possible. If the edges shift, compare
+by content and limit claims about small details. A shared loss can survive
+both treatments. Judge these effects independently.
 
 - **Tone.** Trace a surface from light into shade. Do highlights describe
   its shape? Do the midtones separate? Where is the deepest meaningful dark?
   Look for lifted shadows and subdued highlights that flatten the scene even
   when fine detail is sharp.
 - **Color.** Compare hues on specific materials in the scene. Do they remain
-  distinct or has a shared tint hidden their differences? Compare one
+  distinct? Did brightness weaken their apparent color density? Compare one
   strongly colored material with a nearby neutral, then a different hue in
   the same light. Check skin and reflected light separately when present.
 - **Intent.** Identify where a change first appears and whether the brief
@@ -224,11 +231,18 @@ for a departure supported by the brief, `harmful` for an unwanted residual
 or `uncertain` for a consequential doubt. The last two block approval even
 when the picture wins on style. For different developments in a pair, copy
 the other RAW report's `evidenceId` into `alternativeEvidenceId`. This is
-separate from its ordinary full-frame ID. Omit for fixed work. On older
-runtimes put the findings in the existing fields and omit unsupported keys.
+separate from its ordinary full-frame ID. Omit for fixed work.
+
+On 0.8.10 and later (`stageImpacts`), use those same outcomes separately for
+`toneImpact` and `colorImpact`. Put the direct evidence in `tone` and `color`.
+Judge each residual in the selected result even if the other treatment has
+it too. Either `harmful` or `uncertain` blocks approval regardless of overall
+`impact`. For an intended conversion to B&W, check the original colors as
+they map to values. On older runtimes keep the findings in supported fields
+and omit unsupported keys.
 
 ```json
-{"raw_review":{"evidenceId":"COPY_RETURNED_ID","foundation":"The sill regains highlight texture but the door panels lose depth.","residual":"The sill retains texture and panel relief returns at viewing size.","impact":"recovered","tone":"The recess stays dark. The curved sill still turns from light into shade and the bright rim retains its shape.","color":"Warm plaster remains distinct from the cool gray stone.","intent":"Development recovers a highlight lost in the camera preview. The final edit opens the doorway as requested.","unresolved":false}}
+{"raw_review":{"evidenceId":"COPY_RETURNED_ID","foundation":"The sill regains highlight texture but the door panels lose depth.","residual":"The sill retains texture and panel relief returns at viewing size.","impact":"recovered","tone":"As in the camera view, the recess stays dark and the sill turns into shade.","toneImpact":"recovered","color":"The lifted plaster keeps its warm color against cool stone as in the camera preview.","colorImpact":"preserved","intent":"Development recovers a highlight lost in the camera preview. The final edit opens the doorway as requested.","unresolved":false}}
 ```
 
 If the tool reports no usable camera preview, note the reason and base the
@@ -427,10 +441,10 @@ previously accepted revision. Check the actual tool schema for support.
 
 | Field | Observation |
 |---|---|
-| `intent` | Requested degree of change and protected qualities compared with before |
+| `intent` | Requested change and protected qualities compared with before |
 | `scene` | Subject, supporting objects and spatial or narrative relationships |
 | `composition` | Weight, attention path, frame edges and strongest competitor |
-| `light` | Modeling through highlights, midtones and shadow |
+| `light` | Placement of main light, fill and shadows |
 | `palette` | Relationships between neighboring colors or gray values |
 | `atmosphere` | Whether a veil or cast follows light, depth and intent or obscures useful distinctions |
 | `detail` | Specific edge or texture inspected in matched detail and its effect at normal size |
@@ -453,6 +467,26 @@ supported `clean`, `intentional` or `outside_scope` probe findings.
 follow the review limit. Never clear a finding merely to satisfy the API.
 For older servers without this field, keep these checks, summarize the
 findings in the decision comment and omit the unsupported argument.
+
+### Light and color relationships
+
+On 0.8.10 and later (`visualRelationships` on unmarked views), include
+`visual_review.relationships` for every first approval. One concrete
+observation per field is enough. On older versions retain these findings
+in the existing fields. For fixed work check the prescribed effect and
+preservation. In a simple scene use the available shapes and gradients.
+
+| Field | Observation |
+|---|---|
+| `prediction` | The linked places and expected change or preservation recorded from before |
+| `outside` | Actual light and color through those places beyond the accent. Account for continuity or a break using visible evidence or the brief |
+| `modeling` | How the form turns within the light and shade compared with the edge, including in B&W |
+| `density` | Apparent color strength relative to brightness in context. For monochrome check gray separation and any tint |
+| `strength` | What a viewer sees at normal size without a comparison, and whether that meets the requested degree |
+
+Use `impact` of `preserved` or `intentional` for intact relationships or
+a supported departure. A `harmful` or `uncertain` effect blocks approval.
+A weak result still fails the brief even with no visible regression.
 
 ### Physical appearance
 
@@ -488,10 +522,18 @@ which is a separate question from comparing two edited images.
 - **Creative work.** Set `kind="pair"`. Include `revision` and `evidenceId`
   for the other treatment from the same project and delivery. It must differ
   from the original, task-start before and selected treatment. Preserve
-  `selectedRead` and `otherRead` from the separate first views. Use
-  `difference` for a matched location and `tradeoff` for the visual cost or
-  benefit against the brief. If an initially suspected difference disappears,
-  say so. Never invent one to justify a preference.
+  `selectedRead` and `otherRead` from the separate first views. Add each
+  frame's own gain or loss against before and reason for its verdict.
+  Use `difference` for a matched location and `tradeoff` for the cost or
+  benefit against the brief. Say if no meaningful difference survives.
+- **Before ranking a pair.** With `visualRelationships`, supply `otherReadiness`
+  (`ready`, `revise` or `uncertain`) for the alternative. The selected frame
+  has its own `brief` and `craft`. Report in `shared` what both lost or left
+  unfinished against before and any camera reference. If clear, describe
+  what demonstrably survived in both. Set `sharedImpact` to `clear`,
+  `intentional`, `harmful` or `uncertain`. The latter two block both.
+  A concern confined to the other frame need not veto the selected one.
+  On older versions record these findings in the existing notes.
 - **Decision.** `preference` is `selected`, `alternative`, `tie`, `neither`
   or `uncertain`. `impact` is `clear`, `defect` or `uncertain` for the proposed
   selection. Only selected or a genuine tie with clear impact can proceed
