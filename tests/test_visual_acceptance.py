@@ -1,4 +1,5 @@
 """Instruction-contract regressions, not model behavior or photographic quality tests."""
+import json
 import tempfile
 from pathlib import Path
 import unittest
@@ -10,6 +11,7 @@ class VisualAcceptanceTests(unittest.TestCase):
     def test_checkpoint_reaches_every_host_with_bounded_transitions(self):
         root = asset_root()
         relative = Path('skills/facade-photo-editor/references/visual-acceptance.md')
+        raw = relative.with_name('raw-development.md')
         canonical = (root / relative).read_text()
         rows = [line.split('|')[1:-1] for line in canonical.splitlines()
                 if line.startswith('| 1 |') or line.startswith('| 2 |')]
@@ -29,9 +31,11 @@ class VisualAcceptanceTests(unittest.TestCase):
             for host in ('codex', 'cursor', 'claude'):
                 package = directory / 'packages' / host
                 self.assertEqual((package / relative).read_text(), canonical)
+                self.assertEqual((package / raw).read_bytes(), (root / raw).read_bytes())
                 skill = (package / 'skills/facade-photo-editor/SKILL.md').read_text()
                 self.assertIn('Only after an accept verdict', skill)
                 self.assertIn('(references/visual-acceptance.md)', skill)
+                self.assertIn('facade_raw_review', skill)
                 self.assertNotIn('After two unhelpful revisions', skill)
 
     def test_fixed_baseline_preservation_and_fail_closed_instructions(self):
@@ -81,6 +85,45 @@ class VisualAcceptanceTests(unittest.TestCase):
                             'before the verdict', 'Even a faint unintended trace',
                             'Keep the finding and block acceptance'):
             self.assertIn(requirement.lower(), ' '.join(text.split()).lower())
+
+    def test_raw_start_distinguishes_camera_development_and_result(self):
+        root = asset_root() / 'skills/facade-photo-editor'
+        skill = (root / 'SKILL.md').read_text()
+        start, review = skill.split('## Visual acceptance before finishing')
+        self.assertIn('facade_raw_review', start)
+        self.assertLess(review.index('first read'), review.index('facade_raw_review'))
+        self.assertIn('facade_local_review', review)
+        raw = (root / 'references/raw-development.md').read_text()
+        start = ' '.join(raw.split('## Develop, inspect')[0].split())
+        for rule in ('only for projects whose source is RAW', 'Before creative work',
+                     'facade_raw_review(project=..., revision=N)', 'Camera preview, when available',
+                     'Selected RAW development alone', 'Current result', 'neutral fallback',
+                     'patch.develop.rendering="camera"', 'separate candidate',
+                     'never reset old work automatically', 'older runtimes',
+                     'Never label `original` as a camera JPEG'):
+            self.assertIn(rule, start)
+
+    def test_raw_approval_checks_tone_color_and_intent_before_selection(self):
+        root = asset_root() / 'skills/facade-photo-editor'
+        text = (root / 'references/visual-acceptance.md').read_text()
+        prior, rest = text.split('### Check RAW light and color')
+        section, after = rest.split('### Compare the effect and check coverage')
+        self.assertIn('First read without overlays', prior)
+        self.assertIn('Observe losses before giving a verdict', after)
+        for rule in ('Only for RAW projects', 'facade_raw_review(project=..., revision=N, delivery=...)',
+                     'call raw_review --request REVIEW.json --images NEW_DIRECTORY',
+                     'diagnostic only', 'flattened HDR look', 'before the verdict',
+                     'Neither permits acceptance', 'global edits', 'approval via restore',
+                     'both `raw_review` and `local_review`', 'no usable camera preview',
+                     'stop as uncertain', 'Omit the unsupported field'):
+            self.assertIn(rule, ' '.join(section.split()))
+        example = json.loads(section.split('```json')[1].split('```')[0])
+        notes = example['raw_review']
+        self.assertEqual(set(notes), {'evidenceId', 'tone', 'color', 'intent', 'unresolved'})
+        self.assertIs(notes['unresolved'], False)
+        self.assertEqual(notes['evidenceId'], 'COPY_RETURNED_ID')
+        for field in ('tone', 'color', 'intent'):
+            self.assertTrue(notes[field].strip())
 
     def test_accept_delivers_explicit_selection_including_before(self):
         root = asset_root() / 'skills/facade-photo-editor'

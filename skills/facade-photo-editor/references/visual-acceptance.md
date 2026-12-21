@@ -143,6 +143,63 @@ between two rejected versions is not approval. Never choose a rejected before
 as a fallback. Preserve it as evidence. Never convert an incidental property
 of a successful photograph into a rule for another scene.
 
+### Check RAW light and color
+
+Only for RAW projects, after the unaided reading and before overlays or a
+verdict, run `facade_raw_review(project=..., revision=N, delivery=...)` on the
+exact finished candidate. Use the same delivery as `finish`, omitting it for
+native output or `decide`. On CLI use
+`facade-editor call raw_review --request REVIEW.json --images NEW_DIRECTORY`.
+Open every image. Reuse an existing review only for that revision and delivery.
+A correction needs its own review. Never reuse the starting revision's
+`evidenceId` for another revision.
+
+Show the reviewer the labeled stages before discussing statistics or the
+recipe. Compare the camera preview when available, the selected development
+alone and the result at matching scale. Keep comparing with the fixed `before`.
+The camera and development views are diagnostic only and cannot win selection.
+
+- **Tone.** Trace a surface from light into shade. Do highlights describe
+  its shape? Do the midtones separate? Where is the deepest meaningful dark?
+  Look for lifted shadows and subdued highlights that flatten the scene even
+  when fine detail is sharp.
+- **Color.** Compare hues on specific materials in the scene. Do they remain
+  distinct or has a shared tint hidden their differences?
+- **Intent.** Identify where a change first appears and whether the brief
+  calls for it. Exposure recovery can improve on the camera. Soft light, fog
+  or a requested matte grade can justify low contrast. Never force a match.
+  Mention any baseline fallback or missing camera preview in `intent`.
+
+After visual inspection read `measurements.relativeToAnchor`. Compare each
+stage with the same anchor. If dark areas are lifted and both the midtone
+spread and local contrast have contracted, revisit the shaded side of the
+subject and a continuous background. Name the residual difference in
+`tone` and explain it against the brief. Partial recovery from a poor
+development does not establish that the loss is resolved. Soft evening
+light can still have deep contact shadows. Check signed hue-group changes
+on the actual materials. Use the actual anchor label if the camera is absent.
+
+Record whether any unwanted veil, flattened HDR look or color shift remains
+**before the verdict**, even if it started in development. A visible problem
+means revise. Unresolved uncertainty means uncertain. Neither permits acceptance.
+The reviewer may prefer this candidate and still find it unready.
+
+Send `raw_review` on `finish` or `decide` for the first approval of every RAW
+candidate, including global edits and first approval via restore. For masked
+adjustments supply both `raw_review` and `local_review`. Use the returned ID
+and actual observations. Set `unresolved` to false only after resolving concerns.
+
+```json
+{"raw_review":{"evidenceId":"COPY_RETURNED_ID","tone":"The recess stays dark. The curved sill still turns from light into shade and the bright rim retains its shape.","color":"Warm plaster remains distinct from the cool gray stone.","intent":"Development recovers a highlight lost in the camera preview. The final edit opens the doorway as requested.","unresolved":false}}
+```
+
+If the tool reports no usable camera preview, note the reason and base the
+review on the available stages, fixed before and brief. Use the real returned
+ID. If the missing comparison matters to the verdict, stop as uncertain. On
+older runtimes without this tool, follow the [RAW fallback](raw-development.md#check-the-starting-light-and-color)
+and record the limitation and findings in the decision comment. Omit the
+unsupported field. Never invent camera evidence or treat a failed call as a pass.
+
 ### Compare the effect and check coverage
 
 Within the same review, after recording the unaided reading, inspect
@@ -296,8 +353,8 @@ the selected revision is the fixed before:
   if persistence is needed, an existing brief audit comment.
 - Historical, neither pending nor accepted: `decide(action="restore",
   revision=preferred_revision)` preserves history and returns a new accepted copy.
-  Supply local review for the first approval of a masked revision, even if it
-  has left the pending list. Respect owner rejection. Export the returned
+  Supply the required RAW and/or local reviews on first approval, even if the
+  revision has left the pending list. Respect owner rejection. Export the returned
   revision. Do not call finish on a non-candidate.
 
 Keep all evaluated alternatives. If before wins, say that no beneficial edit was

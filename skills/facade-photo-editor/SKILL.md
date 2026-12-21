@@ -59,13 +59,14 @@ arguments; do not invent missing context fields. For a rendered source
 development instructions or request RAW controls. An image exported from a RAW
 file is still a rendered source when imported on its own.
 
-For a RAW source, read [RAW development](references/raw-development.md). First
-separate foundational development decisions from later photographic edits. Resolve
-needed sensor WB/exposure/highlight changes, inspect the resulting candidate, and
-re-evaluate what remains before adding new RGB grading, denoise, masks or retouch.
-Keep a satisfactory existing development; a RAW source does not require changing
-its settings. This is an agent review between stages, not an extra user-approval
-gate or a flattened intermediate file.
+For a RAW source, read [RAW development](references/raw-development.md). Before
+creative edits, use `facade_raw_review(project=..., revision=N)` once on the
+numeric starting revision. Compare the camera preview when available, the RAW
+development alone and the current photograph. Check whether depth or color was
+already lost in development. Keep a satisfactory foundation. If sensor WB,
+exposure or highlights need work, inspect that development candidate before
+adding new RGB grading, denoise, masks or retouch. On older runtimes follow
+the fallback in the RAW instructions.
 
 For “remember that photo?” or “do this like last time”, read [previous edits](references/previous-edits.md). Saved projects can supply both an actual result and its recipe without a configured reference collection.
 
@@ -172,8 +173,11 @@ For side-by-side presentation, use `facade_view(layout="comparison", revisions=[
 After the first finished visual candidate, follow [visual acceptance](references/visual-acceptance.md): actually view fixed before and candidate against the verbatim request and constraints. Use an existing clean host reviewer context if available, otherwise explicit self-review. Every review explicitly selects preferred_revision, including the fixed before when edits offer no visible benefit. Accept ends editing and delivers that selected revision; revise permits only one targeted correction and one re-review including the preserved first candidate; uncertain or reviewer failure stops without acceptance. This checks sufficiency of the requested effect as well as regressions, not merely successful operations.
 
 Begin the review with the unmarked small photograph. Record the first read and
-ask whether a brush shape is recognizable before revealing overlays. For masked
-adjustments, use `facade_local_review` on the exact revision and delivery. Inspect
+ask whether a brush shape is recognizable before revealing overlays.
+For RAW, then use `facade_raw_review` on the exact final revision and delivery.
+Even global edits require `raw_review` notes on first approval. An unwanted
+veil, flattened HDR look or color shift blocks acceptance. For masked
+adjustments, also use `facade_local_review` on the exact revision and delivery. Inspect
 the matched frame with masked edits off, then every overlay, including inherited
 ones. Follow the [review sequence](references/visual-acceptance.md) and supply
 `local_review` observations for the selected revision. Record `brushVisible`

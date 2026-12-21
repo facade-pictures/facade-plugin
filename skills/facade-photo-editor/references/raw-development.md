@@ -5,6 +5,50 @@ Use the same create/edit/variants/view/finish workflow. A RAW project retains th
 Use this module only for projects whose source is RAW. A standalone JPEG/TIFF
 export from a RAW file has no sensor-development stage.
 
+## Check the starting light and color
+
+Before creative work, run `facade_raw_review(project=..., revision=N)` once on
+the numeric revision you are editing. On CLI use
+`facade-editor call raw_review --request REVIEW.json --images NEW_DIRECTORY`.
+Open every returned image. This read-only comparison keeps the framing fixed.
+Follow the stage labels and compare the same surfaces at the same scale.
+
+On create or state, check `processingContext.rawDevelopment.acceptedBaseline`
+or `selectedBaseline` for the chosen revision. Edit results also report
+`rawReview.baselines` by candidate. A `neutral_fallback` warning identifies
+an unsuccessful camera fit. A deliberate `neutral_requested` is a separate choice.
+
+- **Camera preview, when available.** Where do the shadows give the scene depth?
+  Which surfaces catch light, and which colors distinguish them? The camera
+  can also clip detail or impose a cast. Use its rendering as evidence. Keep
+  the actual task-start revision as `before`.
+- **Selected RAW development alone.** Did the shaded side of an object turn
+  gray, the lit side dull, or distinct hues converge? A veil can already be
+  present here, even if an edit later improves this version.
+- **Current result.** Which changes appear only after the photographic edits?
+  If the development has good separation, check what the later edits changed.
+  Check the saved reference and fallback reason after looking at the images.
+  Fit statistics describe the rendering and cannot certify a photograph.
+
+An older saved baseline may have used a neutral fallback because the embedded
+JPEG and the RAW had different crops. Reopening preserves that baseline. If
+the fallback caused a visible problem and a trustworthy camera comparison is
+now available, test `patch.develop.rendering="camera"` on a separate candidate
+from the same base. Verify whether the fit succeeded and compare the result
+including inherited edits. Preserve intentional departures and never reset
+old work automatically. Ordinary WB and exposure edits leave the fit unchanged.
+If a previously rejected crop is now verified and the fallback lifted shadows
+or flattened color, compare that refit before grading or declaring the loss
+resolved. A finished grade can partly hide the original loss.
+
+When the camera preview is unavailable, state the limitation and inspect the
+development and result against the brief. On older runtimes without
+`facade_raw_review`, use `state`, `view` and any available RAW probes. Identify
+any recorded baseline fallback. Never label `original` as a camera JPEG or invent
+a missing comparison or evidence ID. Carry the findings into
+[visual acceptance](visual-acceptance.md#check-raw-light-and-color) after the
+unaided reading of the finished candidate.
+
 ## Develop, inspect, then edit the image
 
 1. Inspect the current development and saved settings. Briefly separate what the
