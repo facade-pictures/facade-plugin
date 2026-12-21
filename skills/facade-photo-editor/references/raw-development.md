@@ -41,6 +41,15 @@ If a previously rejected crop is now verified and the fallback lifted shadows
 or flattened color, compare that refit before grading or declaring the loss
 resolved. A finished grade can partly hide the original loss.
 
+Even a successful camera fit can miss a family of colors. When a matrix-based
+development has a visible residual cast or lifted blacks, test a new camera
+fit on a separate candidate if the runtime supports refinement. Inspect
+`baselineVersion` and `refinement` in the review. Version 3 saves an additional
+shadow adjustment, color adjustment or both. Version 2 can be the best fit.
+Compare the two ungraded versions before changing the white balance. A
+rendered reference supplied by the user can differ from the camera preview.
+Respect embedded display profiles and keep those comparisons distinct.
+
 When the camera preview is unavailable, state the limitation and inspect the
 development and result against the brief. On older runtimes without
 `facade_raw_review`, use `state`, `view` and any available RAW probes. Identify
@@ -113,7 +122,7 @@ Example development patch, followed by viewing and re-evaluating its candidate:
 - `preserveHighlights`: 0 to 1, default 0. Protects bright tones when raising RAW exposure. This is separate from reconstructing clipped sensor channels; compare clouds/white fabric and watch for dull highlights.
 - `highlightRecovery`: `blend` (default), `clip`, or `reconstruct`. Reconstruction estimates missing color information and can create false color; inspect the result. It cannot guarantee recovery where all sensor channels were saturated.
 
-New RAW imports use pipeline v2: camera calibration, a saved photographic baseline, then linear sRGB for editing. A suitable embedded JPEG supplies a smooth tone curve and bounded colour adjustments; it is a reference, not the rendered source. Without a usable reference, the pipeline records the reason and uses a defined neutral baseline. Adobe applications are not required. An exact camera-matched DCP is copied into the project and hash-checked. Auto selection includes 52 bundled spectral matrix calibrations; coverage is exact-model, not all cameras of a brand. New baseline version 2 preserves values above one through the tone curve and a soft highlight shoulder. Existing baseline version 1 keeps its previous rendering. Baseline version and pipelineVersion are separate fields; check saved state and connected runtime capabilities rather than assuming an installed release has new behavior.
+New RAW imports use pipeline v2: camera calibration, a saved photographic baseline, then linear sRGB for editing. A suitable embedded JPEG supplies a smooth tone curve and bounded colour adjustments; it is a reference, not the rendered source. Without a usable reference, the pipeline records the reason and uses a defined neutral baseline. Adobe applications are not required. An exact camera-matched DCP is copied into the project and hash-checked. Auto selection includes 52 bundled spectral matrix calibrations; coverage is exact-model, not all cameras of a brand. Baseline versions 2 and 3 preserve values above one through the tone curve and a soft highlight shoulder. Existing revisions keep their saved rendering. Baseline version and pipelineVersion are separate fields; check saved state and connected runtime capabilities rather than assuming an installed release has new behavior.
 
 Existing v1 revisions keep their original pixels. To compare the new development, create a candidate with `patch.develop={"pipelineVersion":2}` and inspect it. `rendering="neutral"` bypasses camera-JPEG fitting; `rendering="camera"` requests it. `profile={"mode":"matrix"}` uses the decoder calibration, `{"mode":"auto"}` checks the local `~/.local/share/facade-editor/camera-profiles/<camera model>.dcp` catalogue first, then bundled calibrations, and `{"mode":"dcp","path":"/path/to/camera.dcp"}` selects an explicit profile. Bundled profiles do not override embedded camera calibration. Internal camera identity must match; never substitute a neighbouring camera model. Ordinary exposure/WB edits retain the saved baseline and do not refit it.
 

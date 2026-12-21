@@ -164,7 +164,9 @@ The camera and development views are diagnostic only and cannot win selection.
   Look for lifted shadows and subdued highlights that flatten the scene even
   when fine detail is sharp.
 - **Color.** Compare hues on specific materials in the scene. Do they remain
-  distinct or has a shared tint hidden their differences?
+  distinct or has a shared tint hidden their differences? Compare one
+  strongly colored material with a nearby neutral, then a different hue in
+  the same light. Check skin and reflected light separately when present.
 - **Intent.** Identify where a change first appears and whether the brief
   calls for it. Exposure recovery can improve on the camera. Soft light, fog
   or a requested matte grade can justify low contrast. Never force a match.
@@ -177,7 +179,11 @@ subject and a continuous background. Name the residual difference in
 `tone` and explain it against the brief. Partial recovery from a poor
 development does not establish that the loss is resolved. Soft evening
 light can still have deep contact shadows. Check signed hue-group changes
-on the actual materials. Use the actual anchor label if the camera is absent.
+in `measurements.medianDeltaLabByHue` against actual materials. Use
+`measurements.hueComparison` when available to distinguish a hue change from
+lost chroma. Missing angles can mean that the color became too gray to measure.
+A small average error can hide a strong shift in a minority color. Use the
+actual anchor label if the camera is absent.
 
 Record whether any unwanted veil, flattened HDR look or color shift remains
 **before the verdict**, even if it started in development. A visible problem

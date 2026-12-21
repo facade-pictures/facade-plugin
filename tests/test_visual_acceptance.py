@@ -99,6 +99,7 @@ class VisualAcceptanceTests(unittest.TestCase):
                      'facade_raw_review(project=..., revision=N)', 'Camera preview, when available',
                      'Selected RAW development alone', 'Current result', 'neutral fallback',
                      'patch.develop.rendering="camera"', 'separate candidate',
+                     'baselineVersion', 'refinement', 'two ungraded versions',
                      'never reset old work automatically', 'older runtimes',
                      'Never label `original` as a camera JPEG'):
             self.assertIn(rule, start)
@@ -113,6 +114,7 @@ class VisualAcceptanceTests(unittest.TestCase):
         for rule in ('Only for RAW projects', 'facade_raw_review(project=..., revision=N, delivery=...)',
                      'call raw_review --request REVIEW.json --images NEW_DIRECTORY',
                      'diagnostic only', 'flattened HDR look', 'before the verdict',
+                     'measurements.medianDeltaLabByHue', 'measurements.hueComparison', 'minority color', 'nearby neutral',
                      'Neither permits acceptance', 'global edits', 'approval via restore',
                      'both `raw_review` and `local_review`', 'no usable camera preview',
                      'stop as uncertain', 'Omit the unsupported field'):
