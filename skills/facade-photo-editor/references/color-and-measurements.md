@@ -79,7 +79,8 @@ preservation or camera/Lightroom color parity.
 
 ## Probe a cause, then judge the photograph
 
-Use `facade_variants` only when alternatives resolve a meaningful uncertainty.
+Use `facade_variants` for the [creative comparison](treatment-comparison.md)
+when the project lacks an appropriate alternative.
 Both patches start from the same explicit base; keep relevant coverage and
 framing fixed. For diagnosis, contrast explanations (e.g. lightness versus
 chroma) or vary one relevant dimension. A finished look can combine several

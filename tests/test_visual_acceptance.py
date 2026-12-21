@@ -44,11 +44,25 @@ class VisualAcceptanceTests(unittest.TestCase):
         for term in ('Black and white', 'cast and contact shadows', 'emptyInFrame', 'halfPeakBoxNormalized'):
             self.assertIn(term, guide)
 
+    def test_creative_comparison_preserves_separate_readings_and_fixed_scope(self):
+        refs = asset_root() / 'skills/facade-photo-editor/references'
+        guide = (refs / 'treatment-comparison.md').read_text()
+        self.assertLess(guide.index('Read separately'), guide.index('Compare in both directions'))
+        self.assertLess(guide.index('Separate preference and readiness'), guide.index('## Return to the source'))
+        self.assertIn('fixed task-start before', guide)
+        contract = (refs / 'visual-acceptance.md').read_text().split('### Treatment comparison at approval')[1]
+        for field in ('visual_review.comparison', 'revision', 'evidenceId', 'selectedRead', 'otherRead',
+                      'difference', 'tradeoff', 'preference', 'impact', 'constraint', 'control'):
+            self.assertIn(f'`{field}`', contract)
+        self.assertIn('kind="pair"', contract)
+        self.assertIn('kind="fixed"', contract)
+
     def test_checkpoint_reaches_every_host_with_bounded_transitions(self):
         root = asset_root()
         relative = Path('skills/facade-photo-editor/references/visual-acceptance.md')
         raw = relative.with_name('raw-development.md')
         diagnosis = relative.with_name('visual-diagnosis.md')
+        comparison = relative.with_name('treatment-comparison.md')
         canonical = (root / relative).read_text()
         rows = [line.split('|')[1:-1] for line in canonical.splitlines()
                 if line.startswith('| 1 |') or line.startswith('| 2 |')]
@@ -70,8 +84,10 @@ class VisualAcceptanceTests(unittest.TestCase):
                 self.assertEqual((package / relative).read_text(), canonical)
                 self.assertEqual((package / raw).read_bytes(), (root / raw).read_bytes())
                 self.assertEqual((package / diagnosis).read_bytes(), (root / diagnosis).read_bytes())
+                self.assertEqual((package / comparison).read_bytes(), (root / comparison).read_bytes())
                 skill = (package / 'skills/facade-photo-editor/SKILL.md').read_text()
                 self.assertIn('(references/visual-diagnosis.md)', skill)
+                self.assertIn('(references/treatment-comparison.md#blind-reading)', skill)
                 self.assertIn('Only after an accept verdict', skill)
                 self.assertIn('(references/visual-acceptance.md)', skill)
                 self.assertIn('facade_raw_review', skill)

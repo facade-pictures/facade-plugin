@@ -3,6 +3,8 @@
 This is a host-agent instruction, not a backend evaluator or human approval.
 Run it after the first finished visual candidate, before finish/accept. Do not run
 it after each slider, export-only request, archive or other service operation.
+For creative work prepare an [alternative treatment](treatment-comparison.md)
+before the first review. Keep it alongside the task-start before and the candidate.
 
 ## Freeze the inputs
 
@@ -100,11 +102,14 @@ responses are not visual input. Reuse already visible exact-revision images.
 Use an existing clean host context with image viewing/delegation if available;
 otherwise explicitly perform **self-review**, never call it independent review.
 No new harness, provider integration or backend model call is required. Give a
-separate reviewer only this instruction, actual before/candidate images, the
+separate reviewer the [blind reading](treatment-comparison.md#blind-reading), actual candidate images, the
 verbatim request and constraints, relevant explicit owner feedback and actual
 examples supplied for this request. Do not send the editor's rationale, recipe,
 success claims or measurement pass flags before the visual comparison. On review 2,
-also show the saved first_candidate with an unambiguous label. The reviewer must
+also show the saved first_candidate with a neutral label. Keep the revision
+mapping with the editor. Record the separate first reads and the pair before
+showing the before image and the diagnostic views. Resolve neutral labels to
+numeric revisions in the final record. The reviewer must
 actually view every required image; missing images or reviewer errors mean uncertain.
 
 ### First read without overlays
@@ -394,7 +399,7 @@ previously accepted revision. Check the actual tool schema for support.
 - Ordinary separate whole frames from `facade_view` and the nested `view`
   of create, edit or variants carry the IDs. Use matching `delivery` for
   both frames, omit it for decide. For CLI use `--images NEW_DIRECTORY`
-  and open the images. If missing, request the pair in one ordinary view.
+  and open the images. If missing, request the frames in one ordinary view.
   Crop-only images, overlays and comparison sheets have no IDs. Inspect the
   relevant detail as well. These IDs associate the observations with the
   correct pictures. Only the reviewer can judge the evidence.
@@ -430,6 +435,35 @@ follow the review limit. Never clear a finding merely to satisfy the API.
 For older servers without this field, keep these checks, summarize the
 findings in the decision comment and omit the unsupported argument.
 
+### Treatment comparison at approval
+
+On 0.8.8 and later `visual_review.comparison` is required. Check for
+`visualComparison` on ordinary views or the current finish schema. On
+0.8.7 keep the comparison in the comment and omit this nested field.
+The `alternative` inside a defect probe describes a possible explanation,
+which is a separate question from comparing two edited images.
+
+- **Creative work.** Set `kind="pair"`. Include `revision` and `evidenceId`
+  for the other treatment from the same project and delivery. It must differ
+  from the original, task-start before and selected treatment. Preserve
+  `selectedRead` and `otherRead` from the separate first views. Use
+  `difference` for a matched location and `tradeoff` for the visual cost or
+  benefit against the brief. If an initially suspected difference disappears,
+  say so. Never invent one to justify a preference.
+- **Decision.** `preference` is `selected`, `alternative`, `tie`, `neither`
+  or `uncertain`. `impact` is `clear`, `defect` or `uncertain` for the proposed
+  selection. Only selected or a genuine tie with clear impact can proceed
+  to the other checks. For a tie favor the simpler eligible result. When the
+  other treatment wins, review that exact revision and map all fields to
+  it. A preference cannot override a defect or an owner veto. Do not mark
+  a photograph ready just because the other looks worse.
+- **Prescribed result.** Use `kind="fixed"` only when an exact user choice
+  (`reason="exact_request"`) or a purely technical job (`reason="technical"`)
+  removes creative discretion. State the actual `constraint` and the observed
+  `control` against the requested result. Do not use fixed for speed, weak
+  alternatives, missing views or an ordinary creative request. A read-only
+  assessment needs no acceptance and creates no new treatments.
+
 ## Bounded transitions
 
 Follow this table; review count is per user request, never reset after a correction.
@@ -446,7 +480,8 @@ Follow this table; review count is per user request, never reset after a correct
 For too_weak make a clearly visible change in the identified aspect, not a symbolic
 step or indiscriminate strengthening of the entire treatment. At most ONE corrective
 iteration and TWO reviews. Never restart this budget under a new candidate name.
-Review 2 compares before, first_candidate and corrected candidate: retain the first
+Review 2 retains before, both original treatments and the correction. Reuse
+available matching frames, with extra views only for missing images. Retain the first
 if correction is worse. It may be accepted only if review now finds it meets the
 request; otherwise leave it saved without declaring success. uncertain/error is
 never accept. Existing saved revisions preserve incomplete work without finish.
@@ -489,9 +524,10 @@ combine it with this checkpoint rather than launching another improvement loop.
 1. `facade_state(project)` resolves acceptedRevision/version; freeze the numeric
    revision actually being edited (use the explicit candidate ID for a follow-up
    on a candidate). Keep the verbatim request in brief.goal and the handoff.
-2. `facade_view(project, revisions=[before, candidate], long_edge=1536)` returns
+2. `facade_view(project, revisions=[before, candidate, alternative], long_edge=1536)` returns
    actual image blocks in MCP. Consume those images, not just the JSON labels.
-   For review 2 use `[before, first_candidate, corrected]`. For CLI, invoke
+   For review 2 use `[before, strongest_earlier, corrected]` and retain the other
+   first-pass frame. For prescribed work omit the alternative. For CLI, invoke
    `facade-editor call view --images NEW_DIRECTORY` with the same request JSON,
    then OPEN every returned previewPath using the host image viewer. A path-only
    context must stop as uncertain. `layout="comparison"` is useful for adjacent

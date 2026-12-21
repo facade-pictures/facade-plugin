@@ -36,7 +36,7 @@ of depth, a distinct material or an intentional tension between colors.
 If the main difference is how much processing is visible, favor the simpler
 version that meets the brief. If the intended mood still requires explanation,
 address the visual cause while building the candidate. A restrained result
-can be decisive. This judgment needs no extra variants or automatic pass.
+can be decisive. Include this question in the [two-treatment review](treatment-comparison.md).
 
 ## Establish the intended relationships
 

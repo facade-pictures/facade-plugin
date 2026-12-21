@@ -168,7 +168,7 @@ Reuse a returned `requestContract` for the fields it covers; focused operation r
 
 Use stable edit IDs: `adjustEdits` merges named top-level parameters (nested values replace); `upsertEdits` replaces a complete edit. Omitted edits survive. Save follow-up intent in `brief` and select `base_revision` explicitly when refining a candidate. See [local edits](references/local-edits.md) for coverage, optional on-demand SAM masks and patch examples; soft brushes do not identify objects. When two grades meet on an edge the picture already has, follow the region-mask rule there before the first mask.
 
-Batch related work. Use `facade_variants` for a meaningful uncertainty, with up to two alternatives from the same base; do not generate variants routinely. The bounded visual acceptance checkpoint below is mandatory for a finished edit. Inspect actual returned images: whole-frame intent first, then relevant details at a useful scale. Up to two `crops` accompany edit/variants/view; inspect uncertain coverage during editing and every active adjustment mask before acceptance. Measurements and successful execution do not establish quality.
+Batch related work. For a creative finish plan [two credible treatments](references/treatment-comparison.md) from the same base. Reuse an existing alternative or use `facade_variants` to prepare both together. The bounded visual acceptance checkpoint below is mandatory for a finished edit. Inspect whole frames and relevant details. Up to two `crops` accompany edit/variants/view. Inspect uncertain coverage during editing and every active adjustment mask before acceptance. Measurements and successful execution do not establish quality.
 
 Edit/variants compare against the actual `base_revision` by default. When that base is already visible and an adjacent comparison is unnecessary, use `preview="candidate"` to return only the new full frames and requested crops. Reuse an available image of the same revision, crop, scale and delivery instead of requesting it again. Reopen it when a concrete unresolved question needs comparison or the image was lost to truncation/compaction. Review each new result and the regions its changes affect; a global edit can affect every crop. Candidate-only does not suppress explicit retouch or artifact review.
 
@@ -184,6 +184,13 @@ For side-by-side presentation, use `facade_view(layout="comparison", revisions=[
 
 ## Visual acceptance before finishing
 
+For creative work compare the candidate to another real treatment in
+addition to the task-start before. Follow the [blind reading](references/treatment-comparison.md#blind-reading).
+Record each first impression separately, compare the same places both ways
+and recheck the preferred photo alone. Either, both or neither can be ready.
+Preserve the review budget. No alternative is needed for an exact user
+selection or a purely technical operation without creative latitude.
+
 Use the [visual checklist](references/visual-diagnosis.md) in this review.
 Identify the scene, attention and tonal masses, light, palette, atmosphere
 and vulnerable details. Test the most plausible processing fault against
@@ -194,8 +201,10 @@ Check for missed coverage as well as visible brush edges.
 
 On runtimes returning `visualEvidenceIds`, first approval of every image
 requires [visual_review](references/visual-acceptance.md#first-approval-checklist).
-Retain the two IDs from separate, unmarked whole frames for the fixed before
-and selected revision with the same delivery. Reuse matching previews.
+Keep IDs for the fixed before, selected revision and alternative from separate
+unmarked whole frames with matching delivery. Reuse matching previews.
+When supported send `visual_review.comparison` with `kind="pair"` for
+creative work or `kind="fixed"` for a prescribed or purely technical result.
 
 Give two separate findings for the same revision. **Brief** covers the
 requested effect, degree and constraints. **Craft** covers whether the work
