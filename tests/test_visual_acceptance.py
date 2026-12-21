@@ -67,6 +67,21 @@ class VisualAcceptanceTests(unittest.TestCase):
                      'Do not manufacture minimum brightness changes'):
             self.assertIn(rule, text)
 
+    def test_local_review_requires_unaided_read_then_control_and_every_overlay(self):
+        root = asset_root() / 'skills/facade-photo-editor'
+        skill = (root / 'SKILL.md').read_text()
+        text = (root / 'references/visual-acceptance.md').read_text()
+        self.assertIn('facade_local_review', skill)
+        self.assertLess(text.index('First read without overlays'), text.index('Compare the effect and check coverage'))
+        for requirement in ('Can you trace a brush stroke', 'A parent may already contain the defect',
+                            'every applied mask overlay', 'including inherited masks', 'follow every',
+                            'Judge readiness independently', 'Never choose a rejected before',
+                            'Missing views', 'brushVisible', 'maskNotes', 'evidenceIds',
+                            'the ordinary photograph', 'older tools', 'Trace a continuous surface',
+                            'before the verdict', 'Even a faint unintended trace',
+                            'Keep the finding and block acceptance'):
+            self.assertIn(requirement.lower(), ' '.join(text.split()).lower())
+
     def test_accept_delivers_explicit_selection_including_before(self):
         root = asset_root() / 'skills/facade-photo-editor'
         text = (root / 'references/visual-acceptance.md').read_text()

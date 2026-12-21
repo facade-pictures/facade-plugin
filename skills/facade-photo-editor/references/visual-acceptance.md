@@ -107,9 +107,96 @@ success claims or measurement pass flags before the visual comparison. On review
 also show the saved first_candidate with an unambiguous label. The reviewer must
 actually view every required image; missing images or reviewer errors mean uncertain.
 
+### First read without overlays
+
+Give the reviewer the ordinary image before any mask names, overlays, difference
+maps, recipe, edit rationale or diagnostic results. At thumbnail size (roughly
+320–400 px long edge, via `view` or the displayed image at that size), name
+what draws the eye first and where it goes next. Look at normal size too.
+Ask **"Can you trace a brush stroke or guess a mask shape from this photograph?"**
+Record a location and visual cue, or explicitly record none. Keep that observation
+before revealing any coverage. Look for an oval glow around a figure, a dark
+swath ignoring depth, a stripe across a continuous surface, or a subject that
+seems pasted into differently lit surroundings. A source shadow, stage beam or
+deliberate graphic treatment may have a real edge. Check the original.
+
+### Judge the photograph as a whole
+
+Judge readiness independently of which version wins. Ask whether this frame
+can stand on its own at the intended viewing size, and give concrete evidence.
+
+- Does the crop serve the gesture, moment or intended subject? Look at the
+  margins and any bright or saturated distraction pulling attention away.
+- Trace a light source through highlights, reflections, occlusion and shadow
+  across adjacent surfaces. Check both sides of the subject. Can the light and
+  color changes be explained by that scene or the requested stylization?
+- Do the materials still look different where they should? Check the important
+  texture at native scale and its effect on the whole. Look for a common cast,
+  excessive smoothing, sharpened outlines and tonal steps.
+- Name the strongest remaining objection and its location if one is visible.
+  Separate a genuine defect from a taste preference. A more polished image
+  can still miss the brief. If every choice falls short, say so. Do not rank
+  by processing strength, technical cleanliness or a generic aesthetic score.
+
+Use owner judgments tied to the same image, intent and stage. A preference
+between two rejected versions is not approval. Never choose a rejected before
+as a fallback. Preserve it as evidence. Never convert an incidental property
+of a successful photograph into a rule for another scene.
+
+### Compare the effect and check coverage
+
+Within the same review, after recording the unaided reading, inspect
+`facade_local_review(project=..., revision=N, delivery=...)` for every candidate
+under consideration with active masked adjustments. Start at offset 0. Use
+the exact numeric revision, including inherited masks, and the same optional
+delivery as export. Omit delivery for native output. Follow every `next` and
+merge `evidenceIds` by mask ID. On CLI supply `--images NEW_DIRECTORY` for each
+page and open the actual files. Compare `coveredMaskIds` across all pages against
+`activeMaskIds`. Never replace viewing an image with its identifier.
+
+1. Inspect the thumbnail and large comparison. The control keeps the same RAW
+   development, global operations, geometry, retouch and delivery, with masked
+   adjustments off. A parent may already contain the defect. The control is
+   diagnostic and has no selectable revision. What did local work contribute,
+   what did it cost, and does it improve the simpler frame?
+2. Inspect the signed difference and every applied mask overlay. Check the
+   actual photograph again at the suspected locations, including spill onto
+   neighboring surfaces, missed pockets and the entire feather. Open matched
+   native crops for sensitive edges or details too small to see. A visible
+   outline on an overlay alone is expected. Evidence of a defect must be
+   visible in the ordinary photograph. Named defects from the owner must be
+   resolved at the same scale. In a separate review, show these images only
+   after the reviewer has recorded the first read.
+3. Trace a continuous surface beyond the subject on both sides. Does any
+   change in tone or hue follow the subject across that surface without a
+   lighting explanation? Recheck suspect locations on the ordinary photograph
+   and the matching control. Report `brushVisible` **before the verdict**.
+   Even a faint unintended trace visible only after comparison counts as
+   true. If true, revise. Unresolved uncertainty means uncertain. A reviewer
+   who identifies a visible unintended trace and calls the image ready has
+   given a contradictory verdict. Keep the finding and block acceptance.
+4. For the selected masked candidate send the following `local_review` field
+   on `finish` or `decide` acceptance. Replace all example text and IDs with
+   actual observations and returned IDs. Include one note per active mask.
+
+```json
+{"local_review":{"thumbnail":"The hand attracts attention first, then the window.","comparison":"The reflection is clearer. The wall retains continuous shading.","brushVisible":false,"maskNotes":{"light":"No oval or tint spill along the sleeve against the wall."},"evidenceIds":{"light":"COPY_RETURNED_ID"}}}
+```
+
+A visible unintended brush shape means revise within the existing limit.
+Missing views, unresolved uncertainty or an incomplete set of overlays means
+uncertain. Never submit invented notes to unblock a call. A review identifier
+binds evidence to the candidate and output settings. It cannot certify vision.
+When a selected candidate has no active adjustment masks, omit this field and
+retain the ordinary small and full-frame review. For older tools lacking
+`local_review`, inspect every active `view(mask_id=...)` overlay and an actual
+matching saved or separately rendered control with just those adjustments
+disabled. Keep a control pending and outside the selection set. Put findings
+in the existing decision comment and omit the unsupported request field.
+
 ### Observe losses before giving a verdict
 
-First compare the actual images and record brief paired observations, before
+Compare the actual images and record brief paired observations, before
 consulting measurements or deciding which is better. For each applicable aspect
 mark improved, preserved, regressed or uncertain and identify visible evidence:
 
@@ -136,8 +223,8 @@ Then compare the observations with the requested result. Improvement in one
 aspect cannot cancel substantial regression in another. If the evidence says
 the face is gray/muddy or has lost readable form, an accept verdict cannot ignore
 that observation; correct it or explain an explicit user intent that requires it.
-When no candidate is an improvement, prefer the preserved before and report the
-gap. Do not force a winner or call a merely less-bad candidate a finished photo.
+When no candidate is an improvement, prefer the preserved before only if it
+meets the brief and remains eligible. Otherwise report the gap. Do not force a winner or call a merely less-bad candidate a finished photo.
 Measurements may subsequently test a specific observation, never replace it.
 
 Judge the requested visible outcome, not a universal beautiful photograph.
@@ -168,6 +255,9 @@ missing/null/out-of-set selection is uncertain. Accept means the selected image
 meets the request, not that the newest edit improved it. When before already meets
 the request and no candidate offers a visible benefit, prefer before. On review 2
 the first and corrected candidates also remain eligible; newer is not automatically better.
+Record the unaided reading, comparison and any mask observations in the review
+alongside the paired evidence. Separate “preferred” from “ready”. A detectable
+unintended brush shape, a failed requirement, or an owner veto precludes accept.
 An accept with unresolved issues or an invalid/missing verdict is uncertain.
 An accept that contradicts its own paired observations is also invalid. Several
 agreeing model reviewers are not independent evidence of photographic correctness;
@@ -205,8 +295,10 @@ the selected revision is the fixed before:
   no-op candidate to manufacture a change. Record the review in the handoff and,
   if persistence is needed, an existing brief audit comment.
 - Historical, neither pending nor accepted: `decide(action="restore",
-  revision=preferred_revision)` preserves history and returns a new accepted copy;
-  export that returned revision. Do not call finish on a non-candidate.
+  revision=preferred_revision)` preserves history and returns a new accepted copy.
+  Supply local review for the first approval of a masked revision, even if it
+  has left the pending list. Respect owner rejection. Export the returned
+  revision. Do not call finish on a non-candidate.
 
 Keep all evaluated alternatives. If before wins, say that no beneficial edit was
 established and deliver the preserved rendering; do not describe it as an improvement.

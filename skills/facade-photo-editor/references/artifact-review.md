@@ -13,6 +13,12 @@ Set `review_artifacts=true` on `facade_edit` to receive the same automatic revie
 
 `blockiness_growth`, `detail_growth`, `edge_neighborhood_change`, `mask_boundary` and `unexpected_transition` nominate locations, not confirmed defects. Real texture, grids, stronger edges and deliberate grain can trigger them. Scores are not confidence or quality; no leads is not a pass. Do not automatically denoise, reduce contrast or revert a strong treatment just to reduce scores.
 
+The continuity detector removes broad, smooth trends. An empty
+`continuity.checks` lists zero detected seams. It says nothing about a
+painted pool of light. `examinedMaskIds`, when available, names the masks
+examined by this detector. Always complete the independent visual check in
+[visual acceptance](visual-acceptance.md), even with zero nominations.
+
 ## Exact recheck
 
 Use a returned region's `box` with the repaired revision:
