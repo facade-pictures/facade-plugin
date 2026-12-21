@@ -146,6 +146,11 @@ between two rejected versions is not approval. Never choose a rejected before
 as a fallback. Preserve it as evidence. Never convert an incidental property
 of a successful photograph into a rule for another scene.
 
+Apply the [scene and defect checks](visual-diagnosis.md) within this review.
+Record the initial read before showing the reviewer diagnostic hints. Select
+tests from the actual image, request and risks. An objection with competing
+explanations needs a distinguishing observation before the verdict.
+
 ### Check RAW light and color
 
 Only for RAW projects, after the unaided reading and before overlays or a
@@ -304,7 +309,9 @@ Every issue needs observable evidence identifying what and where. Invent no
 mandatory improvement; accept a ready result. Measurements are supporting evidence,
 not proof of artistic success. Do not use quality_score or Apple aesthetic scores.
 Describe the visual problem and desired correction. The editor chooses the
-tools and parameters. Return at most TWO substantial issues in total.
+tools and parameters. Lead with at most TWO substantial issues in the summary.
+Keep every material finding in the review. An unresolved risk still blocks
+acceptance even when it did not make the short summary.
 
 ### Brief and craft
 
@@ -371,6 +378,58 @@ An accept that contradicts its own paired observations is also invalid. Several
 agreeing model reviewers are not independent evidence of photographic correctness;
 explicit owner rejection takes precedence over model votes and numerical passes.
 
+### First approval checklist
+
+On Façade 0.8.7 and later, send `visual_review` on first approval of
+**any** revision via `finish` or `decide`, including first approval through
+restore. It accompanies the existing RAW and mask reports when those apply.
+No new report is needed for export, rejection or restoring an original or
+previously accepted revision. Check the actual tool schema for support.
+
+- Use the numeric task-start `before`. Copy `beforeId` and `evidenceId`
+  from `visualEvidenceIds` keyed by that revision and by the proposed winner
+  respectively. If the task started on a pending version and that same
+  version wins, use the actual previously accepted reference for first
+  approval and record both roles explicitly. An accepted winner needs only export.
+- Ordinary separate whole frames from `facade_view` and the nested `view`
+  of create, edit or variants carry the IDs. Use matching `delivery` for
+  both frames, omit it for decide. For CLI use `--images NEW_DIRECTORY`
+  and open the images. If missing, request the pair in one ordinary view.
+  Crop-only images, overlays and comparison sheets have no IDs. Inspect the
+  relevant detail as well. These IDs associate the observations with the
+  correct pictures. Only the reviewer can judge the evidence.
+- Fill the following fields with short, distinct observations in the
+  user's language. Use the [visual checklist](visual-diagnosis.md).
+
+| Field | Observation |
+|---|---|
+| `intent` | Requested degree of change and protected qualities compared with before |
+| `scene` | Subject, supporting objects and spatial or narrative relationships |
+| `composition` | Weight, attention path, frame edges and strongest competitor |
+| `light` | Modeling through highlights, midtones and shadow |
+| `palette` | Relationships between neighboring colors or gray values |
+| `atmosphere` | Whether a veil or cast follows light, depth and intent or obscures useful distinctions |
+| `detail` | Specific edge or texture inspected in matched detail and its effect at normal size |
+| `retouch` | For active repairs including inherited retouch or wire removal, inspect the surroundings and traces |
+| `monochrome` | For B&W, toned output or an active B&W mixer, inspect value mergers, extremes, grain and tint |
+
+Set `mode` to `color`, `monochrome` or `toned` by intended output. Include
+the operation-specific checks indicated by `visualReview.extraChecks` when
+present. Supply at least one entry in `probes`, and cover every other credible
+concern. Each records `risk` including a location, `alternative` explaining
+the signal, `evidence` from an actual comparison, and `finding`. For example,
+a dark patch beyond a removed bin could belong to the remaining railing.
+Trace the railing's other shadows and compare the old footprint. Decide only
+after looking. An absent fault at a risky location is a valid observation.
+
+Use the two findings above as flat `brief` and `craft` statuses. Approval
+requires `met`, `ready`, an explicitly empty `unresolved` list and only
+supported `clean`, `intentional` or `outside_scope` probe findings.
+`defect` or `uncertain` blocks acceptance. Keep the candidate pending and
+follow the review limit. Never clear a finding merely to satisfy the API.
+For older servers without this field, keep these checks, summarize the
+findings in the decision comment and omit the unsupported argument.
+
 ## Bounded transitions
 
 Follow this table; review count is per user request, never reset after a correction.
@@ -404,7 +463,7 @@ the selected revision is the fixed before:
   if persistence is needed, an existing brief audit comment.
 - Historical, neither pending nor accepted: `decide(action="restore",
   revision=preferred_revision)` preserves history and returns a new accepted copy.
-  Supply the required RAW and/or local reviews on first approval, even if the
+  Supply the visual review and applicable RAW and local reviews on first approval, even if the
   revision has left the pending list. Respect owner rejection. Export the returned
   revision. Do not call finish on a non-candidate.
 
@@ -415,8 +474,10 @@ When accepting, put the concise reviewer record and IDs in the existing
 `comment` string of finish/decide. Include both findings with evidence,
 the request, before, first_candidate, any corrected ID, review number,
 decision and preferred_revision. These are review notes inside the comment.
-Keep the project's `brief` object for the user's goal and constraints. Never
-add reviewer fields to tool arguments or change the RAW and local review fields.
+Keep the project's `brief` object for the user's goal and constraints.
+The backend appends the supplied `visual_review`, RAW and local reports.
+Keep the comment concise and avoid duplicating those reports. Never send
+the reviewer record itself as top-level arguments.
 When stopping without acceptance, keep the report and saved IDs in the
 chat/handoff and, when persisting, an existing brief audit comment as described below; do not call reject merely to record a report. Tell the user any
 remaining gap or uncertainty and which saved result is preferred. Agent acceptance

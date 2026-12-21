@@ -16,7 +16,7 @@ class VisualAcceptanceTests(unittest.TestCase):
         self.assertIn('(references/photographic-finish.md#choose-a-direction)', entry)
         self.assertIn('## Choose a direction', guide)
         self.assertIn('(references/visual-acceptance.md#brief-and-craft)', entry)
-        section = acceptance.split('### Brief and craft')[1].split('## Bounded transitions')[0]
+        section = acceptance.split('### Brief and craft')[1].split('### First approval checklist')[0]
         rows = [[field.strip() for field in line.split('|')[1:-1]]
                 for line in section.splitlines() if line.startswith('| ')]
         outcomes = {(brief, craft): decision.split()[0] for _, brief, craft, decision in rows[1:]}
@@ -32,10 +32,23 @@ class VisualAcceptanceTests(unittest.TestCase):
         self.assertIn('unrelated source limitations', section)
         self.assertIn('inside the comment', acceptance)
 
+    def test_context_and_approval_contract(self):
+        refs = asset_root() / 'skills/facade-photo-editor/references'
+        guide = (refs / 'visual-diagnosis.md').read_text()
+        checklist = (refs / 'visual-acceptance.md').read_text().split('### First approval checklist')[1]
+        for field in ('visual_review', 'beforeId', 'evidenceId', 'probes', 'risk', 'alternative',
+                      'evidence', 'finding', 'monochrome', 'retouch', 'unresolved'):
+            self.assertIn(f'`{field}`', checklist)
+        for verdict in ('clean', 'intentional', 'outside_scope', 'defect', 'uncertain'):
+            self.assertIn(f'`{verdict}`', guide)
+        for term in ('Black and white', 'cast and contact shadows', 'emptyInFrame', 'halfPeakBoxNormalized'):
+            self.assertIn(term, guide)
+
     def test_checkpoint_reaches_every_host_with_bounded_transitions(self):
         root = asset_root()
         relative = Path('skills/facade-photo-editor/references/visual-acceptance.md')
         raw = relative.with_name('raw-development.md')
+        diagnosis = relative.with_name('visual-diagnosis.md')
         canonical = (root / relative).read_text()
         rows = [line.split('|')[1:-1] for line in canonical.splitlines()
                 if line.startswith('| 1 |') or line.startswith('| 2 |')]
@@ -56,7 +69,9 @@ class VisualAcceptanceTests(unittest.TestCase):
                 package = directory / 'packages' / host
                 self.assertEqual((package / relative).read_text(), canonical)
                 self.assertEqual((package / raw).read_bytes(), (root / raw).read_bytes())
+                self.assertEqual((package / diagnosis).read_bytes(), (root / diagnosis).read_bytes())
                 skill = (package / 'skills/facade-photo-editor/SKILL.md').read_text()
+                self.assertIn('(references/visual-diagnosis.md)', skill)
                 self.assertIn('Only after an accept verdict', skill)
                 self.assertIn('(references/visual-acceptance.md)', skill)
                 self.assertIn('facade_raw_review', skill)

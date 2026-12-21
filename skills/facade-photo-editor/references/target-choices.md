@@ -71,14 +71,16 @@ When the backend advertises `pupils` and its local Vision helper is configured,
 `pupils(project)` shows every detected eye region and the proposed pupil IDs.
 Use `action=apply, ticket, ids, comment` to add correction only inside the chosen frozen support. Existing eye repairs,
 other retouch and the grade stay unchanged. Proposals are derived from the original
-source; inspect the current pixels to decide whether a correction is still needed. The returned ticket binds the new candidate; after inspecting all
-eyes and the whole frame, `action=finish, ticket, output, comment` accepts it
-on rendered projects without adjustment masks. If apply returns
+source; inspect the current pixels to decide whether a correction is still needed.
+After apply, inspect every eye and the whole frame. Follow
+`visualReviewArguments` for the ordinary views and include the retouch
+observations in `visual_review` on supported runtimes. If apply returns
 `rawReviewArguments` or `localReviewArguments`, use the corresponding
 `facade_raw_review` and/or `facade_local_review` calls and follow
 [visual acceptance](visual-acceptance.md).
 Only after approval, use the returned `finishArguments` with `facade_finish`,
-adding all matching review notes, output and comment. Do not pass
+adding all matching review notes, output and comment. An older runtime
+without `finishArguments` may direct you to finish by ticket. Do not pass
 coordinates, versions or revisions to the pupils tool. Changed state rejects stale
 tickets rather than silently rebasing. No proposal is not proof of a clean eye;
 decline if anatomy or coverage is wrong. This prototype requires identity

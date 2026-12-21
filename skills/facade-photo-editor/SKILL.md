@@ -184,6 +184,19 @@ For side-by-side presentation, use `facade_view(layout="comparison", revisions=[
 
 ## Visual acceptance before finishing
 
+Use the [visual checklist](references/visual-diagnosis.md) in this review.
+Identify the scene, attention and tonal masses, light, palette, atmosphere
+and vulnerable details. Test the most plausible processing fault against
+a competing explanation in the picture. Include other credible doubts.
+Use the dedicated monochrome checks for B&W and toned pictures. Check
+repairs beyond their footprint, including residual shadows and reflections.
+Check for missed coverage as well as visible brush edges.
+
+On runtimes returning `visualEvidenceIds`, first approval of every image
+requires [visual_review](references/visual-acceptance.md#first-approval-checklist).
+Retain the two IDs from separate, unmarked whole frames for the fixed before
+and selected revision with the same delivery. Reuse matching previews.
+
 Give two separate findings for the same revision. **Brief** covers the
 requested effect, degree and constraints. **Craft** covers whether the work
 stands up at the intended size and in relevant detail, including important
