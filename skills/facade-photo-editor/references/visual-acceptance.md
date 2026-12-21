@@ -124,6 +124,9 @@ deliberate graphic treatment may have a real edge. Check the original.
 
 Judge readiness independently of which version wins. Ask whether this frame
 can stand on its own at the intended viewing size, and give concrete evidence.
+Look at the candidate by itself, without a comparison divider or explanation.
+What visual choice makes the picture work? What, if anything, would you send
+back for another pass, where, and why would a viewer notice it?
 
 - Does the crop serve the gesture, moment or intended subject? Look at the
   margins and any bright or saturated distraction pulling attention away.
@@ -300,11 +303,52 @@ including important subject readability, faces, halos and local boundaries.
 Every issue needs observable evidence identifying what and where. Invent no
 mandatory improvement; accept a ready result. Measurements are supporting evidence,
 not proof of artistic success. Do not use quality_score or Apple aesthetic scores.
-Describe the visual problem and desired correction; the editor chooses tools and
-parameters. Return at most TWO substantial issues across unmet and regressions:
+Describe the visual problem and desired correction. The editor chooses the
+tools and parameters. Return at most TWO substantial issues in total.
+
+### Brief and craft
+
+Report both findings on the **same numeric revision** in the existing review.
+Each needs a concrete visual observation. A preference between versions,
+passing measurements or absence of seams cannot answer either question alone.
+
+1. **Brief.** Did the requested change read at the requested strength, with
+   explicit constraints preserved? Record `met`, `too_weak`, `excessive`,
+   `wrong_direction` or `uncertain`. Keep individual misses in `unmet`.
+2. **Craft.** Would you deliver the work for this use on its own? Record
+   `ready`, `revise` or `uncertain`. Name the relationship that makes it
+   work or the strongest visible reason to send it back. Check hierarchy,
+   light across adjacent surfaces and material separation at viewing size,
+   then verify the relevant texture and transitions in detail. A matter of
+   personal taste between convincing choices can be offered as a refinement.
+
+For an overall finish, include a distracting problem left from the source
+when it defeats the intended picture. Describe it in craft even if there is
+no new regression. For a narrow repair, assess the repair and its consequences
+throughout the frame. Leave unrelated source limitations alone. A bright sign
+pulling the eye off a portrait can spoil a commissioned portrait finish.
+That same unchanged sign is outside a request to remove dust from a jacket.
+Check the restored weave, grain and seam in the latter case.
+
+| What the reviewer actually sees | Brief | Craft | Decision |
+|---|---|---|---|
+| Requested warmth is visible, but skin, linen and wood have merged into one yellow surface | met | revise | revise |
+| The portrait holds together in daylight, but the request was for blue dusk | wrong_direction | ready | revise |
+| The requested gritty monochrome holds the gesture in a dark silhouette and keeps highlight texture | met | ready | accept if all other checks pass |
+| The repair looks plausible at fit size but the disputed edge cannot be inspected | met | uncertain | uncertain |
+
+Only `brief=met` and `craft=ready` together permit accept, subject to all
+other checks. Missing findings or evidence and unresolved doubt mean uncertain.
+A confirmed shortfall with sufficient evidence means revise. Follow the
+existing review limit. An unrepairable source limitation within scope must be
+reported honestly. Never invent an issue to justify another pass.
+
+The following is a reviewer record. On accept, `revision` must equal
+`preferred_revision`. If a different version wins, evaluate both findings
+on that version with its own evidence before accepting it.
 
 ```json
-{"decision":"revise","preferred_revision":null,"observations":[{"aspect":"subject midtones","change":"preserved","evidence":"Face remains readable"},{"aspect":"color relationships","change":"regressed","evidence":"Warm cheek, lips and cream fabric now share a dull gray-brown cast"}],"unmet":[],"regressions":[{"issue":"Lost natural color differentiation","evidence":"Cheek, lips and fabric look muddy compared with before"}],"next_change":"Restore those color differences while retaining the intended tone change"}
+{"revision":7,"brief":{"status":"met","evidence":"The requested warmer light reaches the table and hands."},"craft":{"status":"revise","evidence":"The linen has the same yellow cast as the skin and wood, even in the folds."},"decision":"revise","preferred_revision":null,"observations":[{"aspect":"subject midtones","change":"preserved","evidence":"Knuckles still turn into shadow."},{"aspect":"color relationships","change":"regressed","evidence":"The cool folds in the linen have disappeared."}],"unmet":[],"regressions":[{"issue":"Lost material separation","evidence":"Skin and cloth share one yellow cast."}],"next_change":"Recover the cool shadows in the linen while keeping warm light on the hands."}
 ```
 
 `decision` is accept, revise or uncertain. `unmet[].status` is too_weak, excessive,
@@ -313,7 +357,8 @@ an issue and observable evidence. For accept use empty lists and null next_chang
 For uncertain describe the missing evidence, not invented visual defects. No
 confidence numbers or long critique. On EVERY review return `preferred_revision`:
 one of the supplied numeric revision IDs, including the fixed before, or null if
-none can be selected. Accept requires a reviewed, explicitly selected revision;
+none can be selected. Null is valid for revise or uncertain. Only for a
+proposed accept, require a reviewed, explicitly selected revision. A
 missing/null/out-of-set selection is uncertain. Accept means the selected image
 meets the request, not that the newest edit improved it. When before already meets
 the request and no candidate offers a visible benefit, prefer before. On review 2
@@ -366,8 +411,13 @@ the selected revision is the fixed before:
 Keep all evaluated alternatives. If before wins, say that no beneficial edit was
 established and deliver the preserved rendering; do not describe it as an improvement.
 
-Persist a concise verdict and IDs in the existing finish/decide comment when
-accepting. When stopping without acceptance, keep the report and saved IDs in the
+When accepting, put the concise reviewer record and IDs in the existing
+`comment` string of finish/decide. Include both findings with evidence,
+the request, before, first_candidate, any corrected ID, review number,
+decision and preferred_revision. These are review notes inside the comment.
+Keep the project's `brief` object for the user's goal and constraints. Never
+add reviewer fields to tool arguments or change the RAW and local review fields.
+When stopping without acceptance, keep the report and saved IDs in the
 chat/handoff and, when persisting, an existing brief audit comment as described below; do not call reject merely to record a report. Tell the user any
 remaining gap or uncertainty and which saved result is preferred. Agent acceptance
 is not user approval. Existing exact-revision artifact inspection still applies;

@@ -6,6 +6,38 @@ against the requested photograph. Technical neutrality, uniform skin, recovered
 shadows and saturated colors are not universal goals; a second pass is useful
 only when the picture warrants it.
 
+## Choose a direction
+
+Look at the ordinary picture before deciding what to adjust. For an open brief,
+form a short visual plan. What holds attention now? What should hold it, and
+where should the eye go next? Choose the most consequential relationship to
+change, one strength to protect and one visible sign of going too far. Use
+the requested viewing size or purpose if known. For an unspecified use, judge
+the whole picture at a normal size and examine important details at native
+scale. Avoid inventing a client, publication or technical standard.
+
+Work from evidence in this order. Honor the current request and exclusions.
+Use the author's decisions on this picture, then relevant references or
+companion frames when available. Scope each preference to what was praised or
+rejected. Someone may like the color in a rejected version and dislike its
+lighting. Compare those qualities separately. Without a reference, use the
+picture's strongest existing relationships. Do not start a search just to
+justify a treatment.
+
+For example, in a night market the warm stall might already establish time and
+place. A bright strip at the edge steals attention from the exchange of hands.
+Keep the stall luminous, quiet the competing strip and preserve separation
+between fingers and goods. Stop if the light reads as a cutout around the hands.
+In a picture about the neon signs, the same strip may be the point.
+
+Test the choice against a simpler version already in view. What would be lost
+if this effect disappeared? Look for a more legible gesture, a clearer sense
+of depth, a distinct material or an intentional tension between colors.
+If the main difference is how much processing is visible, favor the simpler
+version that meets the brief. If the intended mood still requires explanation,
+address the visual cause while building the candidate. A restrained result
+can be decisive. This judgment needs no extra variants or automatic pass.
+
 ## Establish the intended relationships
 
 Identify the requested change and preserved relationships: light direction,

@@ -8,6 +8,30 @@ from facade_plugin import asset_root, generate_plugins
 
 
 class VisualAcceptanceTests(unittest.TestCase):
+    def test_brief_and_craft_can_fail_independently_on_the_same_revision(self):
+        skill = asset_root() / 'skills/facade-photo-editor'
+        entry = (skill / 'SKILL.md').read_text()
+        guide = (skill / 'references/photographic-finish.md').read_text()
+        acceptance = (skill / 'references/visual-acceptance.md').read_text()
+        self.assertIn('(references/photographic-finish.md#choose-a-direction)', entry)
+        self.assertIn('## Choose a direction', guide)
+        self.assertIn('(references/visual-acceptance.md#brief-and-craft)', entry)
+        section = acceptance.split('### Brief and craft')[1].split('## Bounded transitions')[0]
+        rows = [[field.strip() for field in line.split('|')[1:-1]]
+                for line in section.splitlines() if line.startswith('| ')]
+        outcomes = {(brief, craft): decision.split()[0] for _, brief, craft, decision in rows[1:]}
+        self.assertEqual(outcomes, {('met', 'revise'): 'revise',
+                                    ('wrong_direction', 'ready'): 'revise',
+                                    ('met', 'ready'): 'accept',
+                                    ('met', 'uncertain'): 'uncertain'})
+        record = json.loads(section.split('```json')[1].split('```')[0])
+        self.assertIsInstance(record['revision'], int)
+        for field in ('brief', 'craft'):
+            self.assertTrue(record[field]['evidence'].strip())
+        self.assertEqual(record['decision'], outcomes[record['brief']['status'], record['craft']['status']])
+        self.assertIn('unrelated source limitations', section)
+        self.assertIn('inside the comment', acceptance)
+
     def test_checkpoint_reaches_every_host_with_bounded_transitions(self):
         root = asset_root()
         relative = Path('skills/facade-photo-editor/references/visual-acceptance.md')

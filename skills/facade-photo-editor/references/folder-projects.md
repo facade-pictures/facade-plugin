@@ -60,8 +60,9 @@ permissions and the agreed series workflow still apply.
 ## Open the whole gallery
 
 Call `facade_gallery_open(folder=...)` once for a complete interactive source
-browser. It respects the saved source scope and returns ready `display`,
-`fragmentPath`, `standalonePath`, `manifestPath` and the photo count. Optional
+browser. It respects the saved source scope and returns `standalonePath`,
+`manifestPath` and the photo count. When `inlineAvailable` is true the
+result also includes `display` and `fragmentPath`. Optional
 `output_directory` chooses an absolute artifact directory outside the shoot;
 the default is `<FACADE_LIBRARY>/galleries` (normally `~/Pictures/Facade/galleries`).
 Follow the host instructions to display it. Do not generate or rewrite the UI.
@@ -79,10 +80,11 @@ inspect the selected source/current revision before editing. Sources, projects
 and existing exports are unchanged. Each opening creates private presentation
 files outside the shoot; they survive process restarts and are not a photo index.
 
-The inline fragment stays below 1 MB by reducing preview resolution when needed.
-The standalone file retains 720px thumbnails plus separate 2560px (or source-size if smaller) quality-90 detail images, with a 100% zoom button. Inline detail still uses the budget-limited thumbnail; use the standalone gallery for detailed browsing. If even the minimum inline size cannot
-hold every file, `inlineAvailable=false` and the complete standalone gallery is
-returned; no photos are dropped. Corrupt files remain numbered error slots.
+Current galleries use the same thumbnails (up to 720 px) and separate detail
+images (up to 2560 px) in both presentations. The 100% button shows detail
+preview pixels. If the complete gallery exceeds the inline budget,
+`inlineAvailable=false` and the standalone gallery contains every entry.
+Corrupt files retain their numbered slots.
 
 ## Show a static contact-sheet page
 

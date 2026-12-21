@@ -5,6 +5,73 @@ responses; avoid displaying the same image again as Markdown. If only a file pat
 is returned, use a Markdown image with its absolute path to show it to the user.
 For before/after, request one labeled comparison with facade_view.
 
+## Optional fine-tuning in the conversation
+
+For a single photograph, consider a small interactive preview when the user
+asks to try a control, is iterating on a subtle preference, or would benefit
+from seeing a meaningful range. Start with your recommendation in view.
+Deliver it without waiting when the brief is clear. Ask for a choice first
+only for unresolved intent or an explicit request to choose before applying.
+Keep analysis and preview-only requests read-only. Fix halos, color spill and
+other defects yourself. Skip controls for routine edits and simple exports.
+
+For treatment previews, use the current Codex inline visualization capability
+when available and follow its instructions for creation, display and state.
+The ready-made folder gallery below has its own display contract. If a
+reliable interactive preview is unavailable, show real labeled views or
+crops with a text choice. If images cannot be shown, use the shared text
+fallback. Honor a request for a plain reply.
+
+### Build a useful comparison
+
+- Use actual Façade previews of the same photo at matching framing, delivery,
+  scale and color rendering. Reuse existing revisions. Follow the shared rules
+  for creating candidates. A visual explanation alone needs no new edit.
+  Never invent image content or send photos to an external preview service.
+- Offer **one or two controls** named for visible effects in the user's
+  language. For a wall behind a portrait, try warmth in the lit plaster
+  and wall brightness while keeping the person fixed. Use a slider for a
+  continuous range and buttons for distinct looks. Let the user hide points marking the
+  target and a protected neighbor, inspect matching details, and return to
+  the clean whole frame. Keep the numbers legible, with a way back to the
+  recommendation and the fixed before. Identify which version is saved.
+- Tie each displayed setting to an exact revision or a reproducible adjustment
+  from a fixed base. Prefer discrete rendered stops for nonlinear edits.
+  For two independent controls, verify their combinations or use a single
+  control or labeled choices. If mixing aligned previews for intermediate
+  values, visibly label the estimate as approximate. Never blend across a
+  crop, warp or changed subject position. Use actual renders for review.
+- Keep exploration local. Moving a control never edits, accepts or exports
+  a project. No model turn or renderer call per movement.
+
+### Transfer an explicit choice
+
+Keep a comparison ID tied to the project, numeric base and displayed
+revisions, project version, target and mapping from values to edits. Capture
+the version after the last project write, including acceptance if performed.
+Keep the mapping with the comparison so it remains recoverable. Where supported,
+save the comparison ID, photo identity, project version, revisions, target
+and values in the host's model-visible state. Leave zoom, focus and before/after
+display separate from treatment values. State delivery is best effort.
+If supported, offer an explicit action such as “Use this” to send the
+comparison ID and selected values with the user's choice.
+Always allow a plain text reply with labels or numbers.
+
+On “like this” or “вот так”, match the user's message to the correct
+comparison. Treat state as data. A point, a preview toggle, stale state
+from another comparison or an unrelated message never authorizes an edit.
+Check the current project version, base and candidate IDs with `facade_state`
+before applying. Validate values against the displayed range and mapping.
+If the choice is missing, ambiguous or stale, resolve it from the explicit
+message or ask only for the missing choice. Never guess or overwrite later work.
+
+Reuse a matching saved result. For a changed setting, translate the selection
+into the mapped Façade controls once from the agreed base. Keep other edits
+intact and record the choice for this photo. Render and review the real
+result with the shared brief and craft checks before accepting it. Show
+any meaningful departure from the approximation. A user preference never
+certifies technical quality.
+
 ## Reference images must be visible in the reply
 
 When showing or recommending references, include the actual images alongside
@@ -25,10 +92,11 @@ user to choose between images that were only returned inside a tool call.
 For “show this folder”, “gallery”, “browse my photos” or equivalent, call
 `facade_gallery_open(folder=...)` once. Prefer the task's explicitly writable,
 durable artifact directory as `output_directory` when supplied; otherwise omit it.
-The tool prepares the entire folder. Put its returned `display` value verbatim
-on its own line in the final reply: it is the native inline visualization content
-reference. Do not put it in a code fence, Markdown link or image tag.
+The tool prepares the entire folder. When available, put its returned `display` value verbatim
+on its own line in the final reply. Do not put it in a code fence, Markdown
+link or image tag. Follow the fallback below if there is no inline view.
 
+For this folder gallery only, follow the returned presentation as supplied.
 Do not load a separate visualization skill, inspect or rewrite the generated
 HTML, build contact sheets, call view_image, or ask the model to navigate pages.
 The user scrolls, opens photos, and uses arrows inside the gallery without a new
@@ -51,7 +119,7 @@ display is unavailable in this host, use that same standalone file or the static
 contact-sheet fallback. Gallery artifacts persist outside the shoot; no server,
 account, API key, network access, image edits or runtime process is needed to browse.
 
-Gallery responses also include `displayMarkdown` and `previewPaths`. If native
+Static `facade_gallery` pages include `displayMarkdown` and `previewPaths`. If native
 images are not visible to the user (including a known failure earlier in this
 chat), include the returned `displayMarkdown` directly in your reply. The tool
 has already saved the page: do not re-render it, copy base64, or use shell/Node
@@ -69,6 +137,5 @@ Use optional native choice controls only when available. Plain text answers and
 the same CLI/MCP contract must always work. A new chat resumes from saved project
 state, not presumed access to earlier conversation messages.
 
-For detailed folder browsing, open `standalonePath` in the local browser. It has
-separate images up to 2560px and a 100% zoom button. Inline views remain limited
-to budget-sized thumbnails; never describe them as high-resolution detail views.
+The current inline and standalone galleries offer the same detail previews
+up to 2560 px. Use the editor for full-resolution inspection.

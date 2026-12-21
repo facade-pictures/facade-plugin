@@ -10,6 +10,30 @@ from facade_plugin import asset_root, generate_plugins
 
 
 class PackageTests(unittest.TestCase):
+    def test_optional_treatment_preview_belongs_to_codex_only(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            packages = generate_plugins(Path(sys.executable), Path(temporary) / 'packages', version='test')
+            shared = asset_root() / 'skills/facade-photo-editor'
+            for host in ('codex', 'cursor', 'claude'):
+                with self.subTest(host=host):
+                    skill = packages / host / 'skills/facade-photo-editor'
+                    entry = (skill / 'SKILL.md').read_text()
+                    self.assertTrue(entry.startswith((shared / 'SKILL.md').read_text()))
+                    self.assertIn('[host instructions](host.md)', entry)
+                    for rule in ('brief=met', 'craft=ready', 'optional fine-tuning'):
+                        self.assertIn(rule, entry)
+                    host_text = (skill / 'host.md').read_text()
+                    heading = '## Optional fine-tuning in the conversation'
+                    self.assertNotIn(heading, entry)
+                    self.assertEqual(heading in host_text, host == 'codex')
+                    if host == 'codex':
+                        preview, gallery = host_text.split('## Folder gallery')
+                        for rule in ('one or two controls', 'approximate', 'comparison ID',
+                                     'Moving a control never edits', 'facade_state',
+                                     'stale', 'plain text', 'real result'):
+                            self.assertIn(rule, ' '.join(preview.split()))
+                        self.assertIn('Do not load a separate visualization skill', gallery)
+
     def test_self_contained_assets_without_checkout_or_backend_imports(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary).resolve()

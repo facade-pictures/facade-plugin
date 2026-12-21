@@ -82,6 +82,13 @@ After the go-ahead, use the agreed frame's saved recipe and brief as the startin
 
 ## Let intent choose the work
 
+Before choosing controls, decide what should carry the picture at its intended
+size, what already works, and what most gets in the way. For a broad finish,
+make a specific recommendation about light, color or composition using the
+[photographic judgment guide](references/photographic-finish.md#choose-a-direction).
+For a narrow repair, own the repair and all its side effects. Keep unrelated
+creative decisions with the photographer. Use the same scope at review.
+
 State the desired visible result, what must be preserved, and any consequential uncertainty. Infer these from the request; clarify only ambiguity that changes the treatment. Distinguish user constraints from your assumptions. Genre, skin, snow, grain or deep shadows do not prescribe a correction. A broad artistic request can support coordinated changes; a narrow repair does not imply a new look. Leaving a successful area unchanged is valid.
 
 For substantial tone/color work, read [visual acceptance](references/visual-acceptance.md)
@@ -122,11 +129,18 @@ Examples are conditional hypotheses, not presets or mandatory passes. Keep RAW d
 
 ## Visual clarification when it matters
 
+Read the packaged host instructions for presentation before offering a visual
+choice. Distinguish a missing decision from optional fine-tuning. If the
+direction is clear, deliver your reviewed recommendation. Where a user wants
+control or keeps refining a matter of taste, offer a small, meaningful range
+alongside it when supported. Keep the saved result clear. Never delegate a
+visible defect or the readiness decision to the user.
+
 Default to acting on the request and showing the result. Ask for a choice only when multiple plausible interpretations would visibly change the treatment or target different objects, and the request, image and agreed decisions do not resolve the user's intent. Resolve technical uncertainty yourself through crops, measurements and mask inspection. Routine corrections, mask cleanup, small strength adjustments and refinements within an agreed direction do not need another question. For uncertain effect strength, usually show one reasoned result first; reserve alternatives for meaningfully different directions. Honor an explicit request to see or choose alternatives.
 
 When a choice is needed, use images if they make the question clearer than text. For treatments, use `facade_variants` and a comparison view with stable A/B labels, from the same base and at comparable framing/scale. For an ambiguous target, show the proposed regions with `facade_view(mask_id=...)` overlays for existing masks, or matching crops when masks are unavailable. Identify each region as A/B with its visible location; separate labeled overlay images are sufficient. A proposed region is a hypothesis, not a confirmed target or evidence of precise mask coverage. Do not apply a corrective edit merely to illustrate the question.
 
-Ask one concrete question and wait for the answer before the dependent edit or acceptance. Support plain-text answers such as “B”, “both” or a region description in every host; use native choice controls only when available, without requiring clickable images or custom UI. Keep each label tied to its actual project/revision/mask or crop, and apply the answer to that target. If images cannot be displayed, ask a concise textual question without claiming the user saw a preview.
+Only if a decision is needed, ask one concrete question and wait for the answer before the dependent edit or acceptance. Support plain-text answers such as “B”, “both” or a region description in every host. Keep each label tied to its actual project/revision/mask or crop, and apply the answer to that target. If images cannot be displayed, ask a concise textual question without claiming the user saw a preview.
 
 Record the user's choice in the project brief or next edit comment so later steps and chats can reuse it. Reopen the question only when new information creates a material ambiguity. Showing before/after or reporting a result does not itself require a user decision; do not turn visual clarification into a checkpoint for every edit.
 
@@ -169,6 +183,14 @@ Recheck any named defect at the same framing and scale after repair. If only pat
 For side-by-side presentation, use `facade_view(layout="comparison", revisions=["original", 1, 2], labels=["Original", "A", "B"], long_edge=1536)`. Optional `crops` add matching detail rows to the same sheet. Columns follow the requested order, with a common scale per row. The complete sheet is bounded by `long_edge`; use ordinary view for larger details. Coordinates remain output pixels, not sheet pixels; changed geometry is not registered automatically.
 
 ## Visual acceptance before finishing
+
+Give two separate findings for the same revision. **Brief** covers the
+requested effect, degree and constraints. **Craft** covers whether the work
+stands up at the intended size and in relevant detail, including important
+problems still present within scope. Cite a visible reason for each. Only
+`brief=met` and `craft=ready` together can support acceptance. Follow the
+[verdict rules](references/visual-acceptance.md#brief-and-craft) even when one
+version is clearly preferable.
 
 After the first finished visual candidate, follow [visual acceptance](references/visual-acceptance.md): actually view fixed before and candidate against the verbatim request and constraints. Use an existing clean host reviewer context if available, otherwise explicit self-review. Every review explicitly selects preferred_revision, including the fixed before when edits offer no visible benefit. Accept ends editing and delivers that selected revision; revise permits only one targeted correction and one re-review including the preserved first candidate; uncertain or reviewer failure stops without acceptance. This checks sufficiency of the requested effect as well as regressions, not merely successful operations.
 
