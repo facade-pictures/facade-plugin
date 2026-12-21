@@ -1,6 +1,6 @@
 [project]
 name = "facade-agent-plugin"
-version = "0.8.8"
+version = "0.8.9"
 description = "Thin agent plugin packaging and shared photographic skills for Façade"
 readme = "README.md"
 license = "MIT"

@@ -27,18 +27,30 @@ the editor's preferred choice, diagnostic hints and earlier verdicts. The
 editor retains the label-to-revision mapping. Honor the user's constraints
 and decisions. A self-review has prior knowledge, so describe it honestly.
 
+Set the return criterion before viewing. If a loss of form, material
+character or color separation remains visible at delivery size, serves no
+requested purpose and another rendering shows it can be avoided, return
+that treatment for revision. A single important local failure can suffice.
+Either, both or neither can pass. Intentional stylization and numerical
+distance from a reference alone are insufficient grounds for rejection.
+
 1. **Read separately.** View the first image small, then at ordinary size.
    Record what draws the eye, the light, materials, any apparent tool shape
-   and whether it meets the brief on its own. Do the same for the second
-   image. Keep the two first reads intact.
+   and whether it meets the brief on its own. Choose two different important
+   surfaces if available. In everyday language, how would each feel to the
+   touch? What condition does each appear to be in? Record the impression
+   before magnification. Allow unknowns. Do the same for the second image.
+   Keep the two first reads intact.
 2. **Compare in both directions.** Where does each gain and where does it
    lose? Follow the largest change through a highlight, a midtone and a
    shadow. Compare the same physical landmarks in both. Look beyond the
    focal point. Check one quiet area, repeated shapes and a small gap or
    contact along the boundary. Inspect corresponding details at native scale.
    Follow each affected material across different parts of the picture.
-   Describe how its surface and light feel in each version. Could the edit
-   have made it look like a different material or physical condition?
+   Compare the shape and width of highlights, gaps in the shade, groups of
+   fine details and the outer edge. What supports the impression and what
+   contradicts it? Confirm at viewing size. A physical impression can change
+   even when individual details remain sharp and in the same positions.
 3. **Test a difference.** At each consequential location, say what is
    visible in each image and how it affects the intended result. Distinguish
    a plausible artistic alternative from a harmful side effect. Name the
@@ -53,8 +65,19 @@ and decisions. A self-review has prior knowledge, so describe it honestly.
 
 ## Return to the source
 
-Only after recording the pair, check the task-start before. For RAW compare
-the camera, development and result. For active local edits inspect the
+Only after recording the pair, check the task-start before. Distinguish an
+existing feature from one exaggerated or newly created by treatment. State
+how it reads, without claiming to know the object's actual condition.
+
+For RAW, judge each available development against the camera reference
+before discussing the grade. Trace two separated areas of different materials,
+one outside the main light accent when possible. Distinguish overall brightness
+from the spacing between light, midtones and shadow. Can you still count
+details where the shape no longer turns? Compare hues independently. Record
+the foundation finding. Then check measurements and revisit those same
+locations in the ordinary result. What survived, returned, or remains lost?
+When reference or registration is unreliable, limit the attribution.
+For active local edits inspect the
 matched control and coverage. Confirm suspected faults in the ordinary
 photograph. Keep new evidence separate from the unaided findings. The
 original or an earlier version may still be best. If a candidate wins, use

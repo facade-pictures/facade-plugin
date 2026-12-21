@@ -172,6 +172,14 @@ recipe. Compare the camera preview when available, the selected development
 alone and the result at matching scale. Keep comparing with the fixed `before`.
 The camera and development views are diagnostic only and cannot win selection.
 
+Record a foundation judgment before discussing the creative outcome. Trace
+two separated surfaces, including one outside the main light accent when
+possible. Check if form survives even where individual details are present.
+When the pair uses different RAW developments, inspect the other treatment's
+`raw_review` too, using matching delivery. If they share one development,
+check for a shared fault. An extra development is useful when the starting
+rendering is in doubt, not a requirement for every pair.
+
 - **Tone.** Trace a surface from light into shade. Do highlights describe
   its shape? Do the midtones separate? Where is the deepest meaningful dark?
   Look for lifted shadows and subdued highlights that flatten the scene even
@@ -208,8 +216,19 @@ candidate, including global edits and first approval via restore. For masked
 adjustments supply both `raw_review` and `local_review`. Use the returned ID
 and actual observations. Set `unresolved` to false only after resolving concerns.
 
+On 0.8.9 and later (`stageReview` in the response), include `foundation`
+for the pre-grade assessment, `residual` for direct comparison of the same
+places in the final image against the anchor, and `impact`. Use `preserved`
+for intact form and color, `recovered` for a resolved loss, `intentional`
+for a departure supported by the brief, `harmful` for an unwanted residual
+or `uncertain` for a consequential doubt. The last two block approval even
+when the picture wins on style. For different developments in a pair, copy
+the other RAW report's `evidenceId` into `alternativeEvidenceId`. This is
+separate from its ordinary full-frame ID. Omit for fixed work. On older
+runtimes put the findings in the existing fields and omit unsupported keys.
+
 ```json
-{"raw_review":{"evidenceId":"COPY_RETURNED_ID","tone":"The recess stays dark. The curved sill still turns from light into shade and the bright rim retains its shape.","color":"Warm plaster remains distinct from the cool gray stone.","intent":"Development recovers a highlight lost in the camera preview. The final edit opens the doorway as requested.","unresolved":false}}
+{"raw_review":{"evidenceId":"COPY_RETURNED_ID","foundation":"The sill regains highlight texture but the door panels lose depth.","residual":"The sill retains texture and panel relief returns at viewing size.","impact":"recovered","tone":"The recess stays dark. The curved sill still turns from light into shade and the bright rim retains its shape.","color":"Warm plaster remains distinct from the cool gray stone.","intent":"Development recovers a highlight lost in the camera preview. The final edit opens the doorway as requested.","unresolved":false}}
 ```
 
 If the tool reports no usable camera preview, note the reason and base the
@@ -434,6 +453,29 @@ supported `clean`, `intentional` or `outside_scope` probe findings.
 follow the review limit. Never clear a finding merely to satisfy the API.
 For older servers without this field, keep these checks, summarize the
 findings in the decision comment and omit the unsupported argument.
+
+### Physical appearance
+
+On 0.8.9 and later (`visualMaterial` on unmarked views), include
+`visual_review.material` for both creative and fixed approvals. On older
+versions keep the observation in the comment. Use the actual subject, even
+when there is only one useful surface or the scene is abstract.
+
+- `appearance` records the apparent physical state in everyday terms from
+  the separate first reads. Include a second surface for context if available.
+- `evidence` tests this against the source, grouping, reflections, shaded
+  gaps and edges. Mention counterevidence where present. Return to ordinary
+  size and describe what changes for the viewer. For technical work check
+  that protected surfaces survive the requested operation.
+- `origin` is `source`, `development`, `edit`, `mixed` or `unknown`.
+  An uncertain cause can coexist with a clear judgment of the visible effect.
+  Do not infer sensor development from a standalone JPEG.
+- `impact` is `preserved`, `intentional`, `harmful` or `uncertain`.
+  The last two block approval. An avoidable loss still visible at delivery
+  size and contrary to intent requires revision, even if the preferred
+  treatment improved the light. Name what to preserve in any correction.
+  A shared flaw can affect both candidates. Never demand a second affected
+  surface to recognize one damaging local change.
 
 ### Treatment comparison at approval
 

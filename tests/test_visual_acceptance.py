@@ -8,6 +8,21 @@ from facade_plugin import asset_root, generate_plugins
 
 
 class VisualAcceptanceTests(unittest.TestCase):
+    def test_material_and_stage_judgments_are_part_of_the_review(self):
+        skill = asset_root() / 'skills/facade-photo-editor'
+        guide = (skill / 'references/treatment-comparison.md').read_text()
+        self.assertLess(guide.index('return criterion'), guide.index('Read separately'))
+        self.assertLess(guide.index('feel to the'), guide.index('Compare in both directions'))
+        self.assertLess(guide.index('foundation finding'), guide.index('check measurements'))
+        entry = (skill / 'SKILL.md').read_text()
+        self.assertIn('references/visual-acceptance.md#physical-appearance', entry)
+        contract = (skill / 'references/visual-acceptance.md').read_text()
+        for field in ('visual_review.material', 'appearance', 'evidence', 'origin', 'impact',
+                      'foundation', 'residual', 'alternativeEvidenceId', 'stageReview', 'visualMaterial'):
+            self.assertIn(f'`{field}`', contract)
+        example = next(line for line in contract.splitlines() if line.startswith('{"raw_review"'))
+        self.assertTrue({'foundation', 'residual', 'impact'} <= json.loads(example)['raw_review'].keys())
+
     def test_brief_and_craft_can_fail_independently_on_the_same_revision(self):
         skill = asset_root() / 'skills/facade-photo-editor'
         entry = (skill / 'SKILL.md').read_text()
@@ -176,10 +191,11 @@ class VisualAcceptanceTests(unittest.TestCase):
             self.assertIn(rule, ' '.join(section.split()))
         example = json.loads(section.split('```json')[1].split('```')[0])
         notes = example['raw_review']
-        self.assertEqual(set(notes), {'evidenceId', 'tone', 'color', 'intent', 'unresolved'})
+        self.assertEqual(set(notes), {'evidenceId', 'foundation', 'residual', 'impact',
+                                      'tone', 'color', 'intent', 'unresolved'})
         self.assertIs(notes['unresolved'], False)
         self.assertEqual(notes['evidenceId'], 'COPY_RETURNED_ID')
-        for field in ('tone', 'color', 'intent'):
+        for field in ('tone', 'color', 'intent', 'foundation', 'residual', 'impact'):
             self.assertTrue(notes[field].strip())
 
     def test_accept_delivers_explicit_selection_including_before(self):

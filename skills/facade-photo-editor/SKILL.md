@@ -201,6 +201,9 @@ Check for missed coverage as well as visible brush edges.
 
 On runtimes returning `visualEvidenceIds`, first approval of every image
 requires [visual_review](references/visual-acceptance.md#first-approval-checklist).
+Describe how the key surfaces would feel to a viewer before revealing the
+source. Compare that impression against the original and the intended change.
+When `visualMaterial` is present, record [visual_review.material](references/visual-acceptance.md#physical-appearance).
 Keep IDs for the fixed before, selected revision and alternative from separate
 unmarked whole frames with matching delivery. Reuse matching previews.
 When supported send `visual_review.comparison` with `kind="pair"` for
@@ -219,6 +222,10 @@ After the first finished visual candidate, follow [visual acceptance](references
 Begin the review with the unmarked small photograph. Record the first read and
 ask whether a brush shape is recognizable before revealing overlays.
 For RAW, then use `facade_raw_review` on the exact final revision and delivery.
+Record a separate judgment of the ungraded foundation and the residual
+effect at viewing size. When the alternative uses another development,
+check both and retain its RAW evidence too. A preferred atmosphere cannot
+excuse an avoidable loss that remains visible and conflicts with the brief.
 Even global edits require `raw_review` notes on first approval. An unwanted
 veil, flattened HDR look or color shift blocks acceptance. For masked
 adjustments, also use `facade_local_review` on the exact revision and delivery. Inspect

@@ -12,6 +12,13 @@ the numeric revision you are editing. On CLI use
 `facade-editor call raw_review --request REVIEW.json --images NEW_DIRECTORY`.
 Open every returned image. This read-only comparison keeps the framing fixed.
 Follow the stage labels and compare the same surfaces at the same scale.
+Before considering any creative result, record a short foundation finding.
+Follow light into shade on two separated surfaces, including one outside
+the main accent when possible. Check color separation independently from
+brightness. Fine detail can survive a loss of volume. Retain the locations
+for the final review. When in doubt compare another plausible development
+with framing, WB, exposure and other unrelated settings held fixed. Record
+any confounds. This check is part of development, with no extra review pass.
 
 On create or state, check `processingContext.rawDevelopment.acceptedBaseline`
 or `selectedBaseline` for the chosen revision. Edit results also report
