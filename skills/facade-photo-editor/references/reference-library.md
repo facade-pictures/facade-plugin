@@ -15,10 +15,20 @@ If nothing fits, proceed with photographic judgment without forcing the nearest
 match or asking permission to leave references unused. Clarify only uncertainty
 about the user's desired result, not merely a mismatch with the collection.
 
-1. Read `facade_reference_sources(action="status")`. Configure only on request:
-   `create_default` creates `~/Pictures/Facade/References`; `add` registers an
-   absolute folder, with `expected_revision`. Subfolders and symlinks work.
-   `remove` disconnects the source without deleting any files.
+1. Read `facade_reference_sources(action="status")`. Configure only on request.
+   On 0.8.11 and later, prefer one managed library. Use `create_default` for
+   explicit empty setup or a first single addition. For a selected folder use
+   `import_folder` with its absolute path and current `expected_revision`.
+   It copies and indexes regular photos once, including subfolders, skips
+   links and leaves the input untouched. Report added, duplicate and skipped
+   counts. Future files need another explicit import. Do not register the
+   folder via `add` for ordinary imports.
+   If a configured collection is still linked, `consolidate` on explicit request
+   copies all currently indexed originals and verifies metadata before
+   disconnecting the old folders. No old files are removed. A missing or
+   incomplete source needs attention before transfer. Use `add`, `remove`
+   or `naming` only for intentional legacy linked-folder management.
+   On older runtimes without `managed`, use the available linked workflow.
    For routine new-image additions from a source checkout, follow the quick path
    at the top of `docs/REFERENCE_LIBRARY.md`: existing `reference-captions.py`
    prepare/scan → owner-selected Luna captions for pending images → import.
@@ -33,7 +43,8 @@ about the user's desired result, not merely a mismatch with the collection.
    `insufficient_signal`/`unsupported_size` are explicit unavailable measurements.
    Existing compatible profiles skip calculation; captions stay intact. The job's
    `indexed` count includes enrichment, not only newly discovered photos.
-   When the user requests content-based filenames, first explicitly set
+   Managed filenames already use full content IDs. For linked folders only,
+   when the user requests content-based filenames, first explicitly set
    `reference_sources(action="naming", source_id=..., naming="hash",
    expected_revision=...)`. This persists the policy without scanning. Successful
    indexing then assigns `F_<16 SHA-256 hex>.ext`; extensions/content are preserved,
@@ -110,7 +121,7 @@ selection authorizes saving that image, not a whole web-search result set.
 3. Read `reference_sources` for `expected_revision` and the enabled destination
    `source_id`. With exactly one enabled folder, the ID can be omitted. If none
    exists, this explicit add request permits creating the default reference
-   folder. Resolve genuinely ambiguous destinations before adding.
+   library. In managed mode omit the ID. Resolve ambiguous linked destinations before adding.
 4. Call `facade_reference_add` once. It copies the bytes without altering the
    downloaded source, honors saved naming, indexes only this image, creates a
    preview and base/spectral measurements, and saves the supplied agent caption
@@ -148,6 +159,11 @@ the union of content IDs; LOCAL same-author descriptions/tags/notes win conflict
 which are reported, while missing and other-author annotations are imported. Skip
 changes nothing. Do not silently choose override or infer it from “import”. When
 the local catalog is empty, ordinary import intent is sufficient to use merge.
+
+When a merge would add new originals to a legacy linked collection, explain
+the one-time consolidation and get the owner's choice before disconnecting
+folders. Repeat inspection after consolidation. Managed merges reuse the
+same folder. A ZIP is a portable snapshot and is not encrypted.
 
 Apply with `mode`, `expected_revision=local.revision` and
 `archive_hash=archiveHash` from inspection. A stale revision or changed archive
