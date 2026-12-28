@@ -15,6 +15,14 @@ do not reload definitions already in context. This host lookup is separate from
 `facade_capabilities`: use that tool's existing narrow operation/topic/request
 discovery for missing editing contracts. The photographic workflow is unchanged.
 
+## Update notices
+
+If a normal reply includes `updateAvailable`, keep the offer until the task is
+finished. Never interrupt a choice or export, poll for releases or repeat an
+unanswered offer. Follow [setup](../facade-setup/SKILL.md#update-checks) to
+mention the version once and record the user's choice. A local build gets an
+informational notice only. Use the same guide for explicit update requests.
+
 ## Getting started: explain tasks, not tools
 
 For “What can you do with Façade?”, “How do I start?” or an equivalent question,
