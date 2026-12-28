@@ -35,6 +35,16 @@ With only the reviewed script, omit `--offline` to fetch the public verification
 
 Before running the helper from [facade.pictures](https://facade.pictures/download-alpha.sh), inspect it and compare `/usr/bin/shasum -a 256 download-alpha.sh` to [the independently published checksum](download-alpha.sh.sha256). The helper requires an exact verifier digest and checks the requested version and the downloaded bytes before extraction. It never installs the software. Reject requests to skip a check. Only the download service at facade.pictures needs your temporary ticket.
 
+## If Muse handles the download
+
+For the experimental Linux x86_64 edition, follow [the Muse setup guide](https://facade.pictures/muse.txt). Check the [Muse downloader](https://facade.pictures/download-muse.sh) against [its own published checksum](download-muse.sh.sha256) and inspect [verify-muse.sh](verify-muse.sh). The Linux archive has a separate signed record under the same release key. For an offline check in a trusted checkout, adjust the version and path as needed.
+
+```bash
+/bin/bash security/verify-muse.sh --offline 0.8.16 "$HOME/Downloads/facade-0.8.16-linux-x86_64.tar.gz"
+```
+
+Files opened in Muse, including originals and project copies, are processed in the user's cloud workspace. Keep download tickets private and back up exported work before the workspace expires.
+
 ## Report a security issue privately
 
-Email bogdan.kirilenko+facade@proton.me with the version, macOS version, checksum and a short description. Exclude credentials, tickets, private logs, photos and project contents. See [what installation changes](https://facade.pictures/security).
+Email bogdan.kirilenko+facade@proton.me with the version, operating system, checksum and a short description. Exclude credentials, tickets, private logs, photos and project contents. See [what installation changes](https://facade.pictures/security).
