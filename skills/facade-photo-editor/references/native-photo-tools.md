@@ -4,15 +4,19 @@ Discover `operations=["shadows_highlights","match_color","edge_decontaminate"]`
 for exact schemas before use. These are optional experiments, not replacements
 for existing tonal/curves/masks, SAM or defringe. Inspect actual photographs and
 native boundaries; execution and a plausible mask do not establish quality.
-All three operate through an encoded-sRGB 0..1 boundary, at most 8MP. No automatic
-black/white clipping or RAW highlight recovery. Old operations retain their behavior.
+The paired editor reports its native source limit in the operation descriptions.
+Older builds support up to 8,000,000 pixels. Use the higher limit of 32,000,000
+only when the editor advertises it. Export resizing happens after processing.
+The tools use encoded sRGB 0..1 without automatic black/white clipping or RAW
+highlight recovery. Old operations retain their behavior.
 
 - `shadows_highlights`: separate amount/tone/native-pixel radius for each side,
   plus color and midtone controls. Compare to curves/masks when halos or loss of
   light hierarchy appear. Defaults have no effect; start with moderate amounts.
 - `match_color`: Reinhard-style Lab-D50 mean/std transfer. Use `inspect` with
   `regions`, `measurements=true` on the chosen source project/revision; the response
-  gives `measurement.colorStats.output` for regions up to 8MP. Copy its `mean`/`std`
+  gives `measurement.colorStats.output` for regions within that limit.
+  Copy its `mean`/`std`
   into `parameters.sourceStats`, and record the exact source/revision in `sourceLabel`
   or the edit comment. Saved numbers replay without the source file. `fade=100`
   disables the effect; higher fade weakens it. A mask also selects target statistics.
