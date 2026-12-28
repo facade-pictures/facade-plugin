@@ -138,14 +138,26 @@ Examples are conditional hypotheses, not presets or mandatory passes. Keep RAW d
 
 ## Visual clarification when it matters
 
-Read the packaged host instructions for presentation before offering a visual
-choice. Distinguish a missing decision from optional fine-tuning. If the
-direction is clear, deliver your reviewed recommendation. Where a user wants
-control or keeps refining a matter of taste, offer a small, meaningful range
-alongside it when supported. Keep the saved result clear. Never delegate a
-visible defect or the readiness decision to the user.
+For a creative edit or refinement, show your reviewed recommendation first.
+Deliver it without waiting when the brief is clear. Fix technical defects
+yourself. Even a finished photograph can leave room for personal preference.
 
-Default to acting on the request and showing the result. Ask for a choice only when multiple plausible interpretations would visibly change the treatment or target different objects, and the request, image and agreed decisions do not resolve the user's intent. Resolve technical uncertainty yourself through crops, measurements and mask inspection. Routine corrections, mask cleanup, small strength adjustments and refinements within an agreed direction do not need another question. For uncertain effect strength, usually show one reasoned result first; reserve alternatives for meaningfully different directions. Honor an explicit request to see or choose alternatives.
+Follow the packaged host instructions for optional fine-tuning. When a
+meaningful range is visible, include one slider on the photo by default.
+Name the effect in the user's language, such as “sky density”. It can link
+several adjustments. Add a second control for a separate decision or on
+request, keeping the first setting. Use buttons for distinct looks. Skip
+controls for technical fixes, exports, evaluations or a request for a plain reply.
+
+Use matched Façade previews from one base. Check both ends and, for two
+controls, their combinations. Without interactive display, show the real
+labeled alternatives for a text choice. Tie each choice to its photo and
+identify the saved result. Preview changes alone never authorize an edit.
+
+Ask before proceeding only if the user requests a choice first or the brief,
+picture and prior decisions leave materially different treatments or targets
+unresolved. Investigate technical uncertainty with crops, measurements and
+mask inspection.
 
 When a choice is needed, use images if they make the question clearer than text. For treatments, use `facade_variants` and a comparison view with stable A/B labels, from the same base and at comparable framing/scale. For an ambiguous target, show the proposed regions with `facade_view(mask_id=...)` overlays for existing masks, or matching crops when masks are unavailable. Identify each region as A/B with its visible location; separate labeled overlay images are sufficient. A proposed region is a hypothesis, not a confirmed target or evidence of precise mask coverage. Do not apply a corrective edit merely to illustrate the question.
 
@@ -187,7 +199,13 @@ Before finishing, run `facade_diagnose(revision=...)` or inspect `review_artifac
 
 If a call was interrupted, reopen state to find whether the candidate committed before resubmitting any edit. If images were lost to compaction, restore the required comparison with explicit revision/base, crop, modes and matching delivery; `overview=false` avoids another overview. Retain those review coordinates and any unresolved concern in a concise handoff. A prepared/presented image in the activity journal is not proof that it was inspected.
 
-Recheck any named defect at the same framing and scale after repair. If only paths are returned, open the previews; if images cannot be displayed, disclose the limit and do not claim visual approval.
+When an earlier edit caused the problem, adjust or replace that step before
+adding a compensating layer. Preserve what worked. Recheck the same concern
+against the task-start frame at matching scale, including the target interior,
+its edges and the surroundings. A stroke can end abruptly even inside a
+requested pattern. Return to the whole frame. If only paths are returned,
+open the previews. If images cannot be displayed, disclose the limit and do
+not claim visual approval.
 
 For side-by-side presentation, use `facade_view(layout="comparison", revisions=["original", 1, 2], labels=["Original", "A", "B"], long_edge=1536)`. Optional `crops` add matching detail rows to the same sheet. Columns follow the requested order, with a common scale per row. The complete sheet is bounded by `long_edge`; use ordinary view for larger details. Coordinates remain output pixels, not sheet pixels; changed geometry is not registered automatically.
 
@@ -231,8 +249,10 @@ version is clearly preferable.
 
 After the first finished visual candidate, follow [visual acceptance](references/visual-acceptance.md): actually view fixed before and candidate against the verbatim request and constraints. Use an existing clean host reviewer context if available, otherwise explicit self-review. Every review explicitly selects preferred_revision, including the fixed before when edits offer no visible benefit. Accept ends editing and delivers that selected revision; revise permits only one targeted correction and one re-review including the preserved first candidate; uncertain or reviewer failure stops without acceptance. This checks sufficiency of the requested effect as well as regressions, not merely successful operations.
 
-Start each reading with the unmarked small photograph. Record the first read and
-ask whether a brush shape is recognizable before revealing overlays.
+Start each reading with the unmarked small photograph. Record the first read
+and whether a brush shape is recognizable before consulting measurements or
+overlays. If a number suggests a new fault, locate it on the ordinary image
+and keep that finding separate from the first read.
 For RAW, then use `facade_raw_review` on the exact final revision and delivery.
 Compare development and each result directly with the available camera
 reference. Judge residual tone and color independently at viewing size.

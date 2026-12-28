@@ -7,20 +7,12 @@ For before/after, request one labeled comparison with facade_view.
 
 ## Optional fine-tuning in the conversation
 
-For a single photograph, consider a small interactive preview when the user
-asks to try a control, is iterating on a subtle preference, or would benefit
-from seeing a meaningful range. Start with your recommendation in view.
-Deliver it without waiting when the brief is clear. Ask for a choice first
-only for unresolved intent or an explicit request to choose before applying.
-Keep analysis and preview-only requests read-only. Fix halos, color spill and
-other defects yourself. Skip controls for routine edits and simple exports.
-
-For treatment previews, use the current Codex inline visualization capability
-when available and follow its instructions for creation, display and state.
-The ready-made folder gallery below has its own display contract. If a
-reliable interactive preview is unavailable, show real labeled views or
-crops with a text choice. If images cannot be shown, use the shared text
-fallback. Honor a request for a plain reply.
+For the shared fine-tuning workflow, use the current Codex inline visualization
+capability when available and follow its instructions for creation, display
+and state. Open on your reviewed recommendation with the control on the photo.
+Keep analysis and preview-only requests read-only. If interactive display
+is unreliable, use the shared fallback. The ready-made folder gallery below
+has its own display contract.
 
 ### Build a useful comparison
 
@@ -28,17 +20,13 @@ fallback. Honor a request for a plain reply.
   scale and color rendering. Reuse existing revisions. Follow the shared rules
   for creating candidates. A visual explanation alone needs no new edit.
   Never invent image content or send photos to an external preview service.
-- Offer **one or two controls** named for visible effects in the user's
-  language. For a wall behind a portrait, try warmth in the lit plaster
-  and wall brightness while keeping the person fixed. Use a slider for a
-  continuous range and buttons for distinct looks. Let the user hide points marking the
-  target and a protected neighbor, inspect matching details, and return to
-  the clean whole frame. Keep the numbers legible, with a way back to the
-  recommendation and the fixed before. Identify which version is saved.
+- With **one or two controls**, keep values legible and tied to the displayed
+  photo. Let the user hide marks, inspect matching details, compare with the
+  fixed before and reset to the recommendation.
 - Tie each displayed setting to an exact revision or a reproducible adjustment
   from a fixed base. Prefer discrete rendered stops for nonlinear edits.
-  For two independent controls, verify their combinations or use a single
-  control or labeled choices. If mixing aligned previews for intermediate
+  If combinations cannot be checked, use a single control or labeled choices.
+  If mixing aligned previews for intermediate
   values, visibly label the estimate as approximate. Never blend across a
   crop, warp or changed subject position. Use actual renders for review.
 - Keep exploration local. Moving a control never edits, accepts or exports

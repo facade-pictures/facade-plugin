@@ -31,7 +31,8 @@ about the user's desired result, not merely a mismatch with the collection.
    On older runtimes without `managed`, use the available linked workflow.
    For routine new-image additions from a source checkout, follow the quick path
    at the top of `docs/REFERENCE_LIBRARY.md`: existing `reference-captions.py`
-   prepare/scan → owner-selected Luna captions for pending images → import.
+   prepare/scan → captions by the agent that viewed the previews, under its real
+   model name → import. Luna is not required.
    This is collection maintenance: no code changes, test suites, version bump,
    rebuild/install, full-library benchmark or repeat scan unless a concrete error
    requires investigation. Validate script counts/coverage and report skips.
@@ -116,8 +117,8 @@ selection authorizes saving that image, not a whole web-search result set.
    `description`, `tags` and the actual `caption_model`. Include known `source_url`,
    `image_url` and `attribution`; missing creator/license information stays unknown.
    These are observations and provenance, not inferred user preferences. Ordinary
-   single-image additions use the viewing host model; the owner's Luna batch
-   workflow above remains for routine folder refreshes.
+   single-image additions and routine folder refreshes both use the viewing host
+   model. Record that model; do not attribute the caption to a different one.
 3. Read `reference_sources` for `expected_revision` and the enabled destination
    `source_id`. With exactly one enabled folder, the ID can be omitted. If none
    exists, this explicit add request permits creating the default reference
