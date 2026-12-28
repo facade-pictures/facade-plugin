@@ -4,9 +4,10 @@ Discover `operations=["shadows_highlights","match_color","edge_decontaminate"]`
 for exact schemas before use. These are optional experiments, not replacements
 for existing tonal/curves/masks, SAM or defringe. Inspect actual photographs and
 native boundaries; execution and a plausible mask do not establish quality.
-The paired editor reports its native source limit in the operation descriptions.
-Older builds support up to 8,000,000 pixels. Use the higher limit of 32,000,000
-only when the editor advertises it. Export resizing happens after processing.
+Check the connected editor's operation descriptions. From 0.8.15 these tools
+have no fixed megapixel ceiling. Source decoding, available memory and the
+working resolution of Quick Selection still apply. Earlier builds were limited
+to 8,000,000 pixels or 32,000,000 in 0.8.14. Export resizing happens after processing.
 The tools use encoded sRGB 0..1 without automatic black/white clipping or RAW
 highlight recovery. Old operations retain their behavior.
 
@@ -15,7 +16,7 @@ highlight recovery. Old operations retain their behavior.
   light hierarchy appear. Defaults have no effect; start with moderate amounts.
 - `match_color`: Reinhard-style Lab-D50 mean/std transfer. Use `inspect` with
   `regions`, `measurements=true` on the chosen source project/revision; the response
-  gives `measurement.colorStats.output` for regions within that limit.
+  gives `measurement.colorStats.output` for nonempty measured regions supported by the editor.
   Copy its `mean`/`std`
   into `parameters.sourceStats`, and record the exact source/revision in `sourceLabel`
   or the edit comment. Saved numbers replay without the source file. `fade=100`
