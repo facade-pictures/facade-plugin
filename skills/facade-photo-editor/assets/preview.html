@@ -197,7 +197,8 @@ body { margin: 0; background: #171816; }
     const pixels = $(".fp-pixels"), viewport = $(".fp-viewport"), range = $("input");
     const before = $(".fp-before"), hide = $(".fp-hide"), reply = $(".fp-reply"), output = $("textarea");
     const status = $('[role="status"]'), zoom = $("select");
-    const original = t("Original", "Исходник"), recommended = t("Recommended", "Рекомендация");
+    const original = meta.baseRevision === 0 ? t("Original", "Исходник") : t("Before", "До") + " · r" + meta.baseRevision;
+    const recommended = t("Recommended", "Рекомендация");
     let comparing = false, drawing, canvas, pending = 0, choice;
     for (const img of images) {
       img.alt = axis.label;
