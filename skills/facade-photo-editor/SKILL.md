@@ -171,6 +171,18 @@ Generative patches are **off by default**. Read fresh `facade_capabilities(path=
 
 ## Edit and inspect
 
+Keep consecutive operations on one photo in the same running MCP session.
+Separate CLI processes lose the render cache. For a requested set of document
+scans, work through each page's edit, checks and export together when possible.
+When both details and measurements are needed, pass `review_regions` (source
+pixel boxes) and `review_measurements=true` to `facade_edit` if advertised
+(0.8.17+). This measures the base and candidate on the same region sheets.
+Use `preview="candidate"` if the base is already visible and include
+`review_artifacts=true` for a likely final edit. If measurements are unavailable,
+use one `facade_inspect` with `measurements=true` on those saved revisions.
+Inspect the returned images and keep the required RAW, mask and visual reviews
+for the exact revision and delivery before finishing.
+
 For precise local work, prefer choosing shown target IDs over estimating pixel
 coordinates when `topics/targets` is advertised. [Target choices](references/target-choices.md)
 cover region refinement, saved masks, computed before/after measurements and
