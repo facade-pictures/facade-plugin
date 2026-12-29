@@ -154,6 +154,11 @@ controls, their combinations. Without interactive display, show the real
 labeled alternatives for a text choice. Tie each choice to its photo and
 identify the saved result. Preview changes alone never authorize an edit.
 
+When the host supports local HTML and the editor exposes `facade_preview`,
+use the [one-control viewer](references/preview.md) for a continuous change
+in tone or color across three aligned renders. Treat in-between positions as
+estimates. Keep the host's own presentation and confirmation workflow.
+
 Ask before proceeding only if the user requests a choice first or the brief,
 picture and prior decisions leave materially different treatments or targets
 unresolved. Investigate technical uncertainty with crops, measurements and

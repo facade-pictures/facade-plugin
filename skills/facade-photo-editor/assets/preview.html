@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-@NONCE@'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Façade</title>
+<style>
+body { margin: 0; background: #171816; }
+.fp { color-scheme: dark; font: 14px/1.35 system-ui, sans-serif; color: #f5f4ee;
+  margin: auto; padding: 12px; max-width: 960px; font-variant-numeric: tabular-nums; }
+.fp * { box-sizing: border-box; }
+.fp [hidden] { display: none !important; }
+.fp button, .fp select { color: inherit; background: #30312f; border: 1px solid #ffffff24;
+  padding: 8px 11px; border-radius: 9px; font: inherit; cursor: pointer; }
+.fp button:hover, .fp select:hover { background: #424441; }
+.fp :focus-visible { outline: 2px solid #ffd79a; outline-offset: 2px; }
+.fp .fp-use { background: #f7d5a2; color: #1d1b18; font-weight: 600; }
+.fp .fp-use:hover { background: #ffe6bc; }
+.fp .fp-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.fp header { margin-bottom: 10px; }
+.fp small, .fp p { color: #c4c6bf; font-size: 13px; }
+.fp header strong { font: 21px Georgia, serif; }
+.fp .fp-state { margin-right: auto; }
+.fp[data-approximate="true"] .fp-state { color: #ffd499; }
+.fp figure { position: relative; margin: auto; width: min(100%, var(--natural), var(--fit)); }
+.fp .fp-viewport { width: 100%; aspect-ratio: var(--shape); overflow: auto; border-radius: 9px;
+  background: #10110f; overscroll-behavior: contain; }
+.fp .fp-pixels { display: grid; width: 100%; }
+.fp .fp-pixels > * { grid-area: 1 / 1; width: 100%; min-width: 0; display: block; height: auto; }
+.fp .fp-overlay { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  width: min(420px, 94%); padding: 10px 16px 6px; border: 1px solid #ffffff25;
+  border-radius: 13px; background: #121311e8; }
+.fp label { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+.fp label span { min-width: 0; overflow-wrap: anywhere; }
+.fp output { white-space: nowrap; color: #ffda9d; }
+.fp input { width: 100%; margin: 0; height: 28px; cursor: pointer; accent-color: #ffda9d; }
+.fp .fp-stops { display: grid; grid-template-columns: repeat(3, 1fr); }
+.fp .fp-stops button { background: none; border: 0; padding: 3px 0; }
+.fp .fp-stops button:first-child { text-align: left; }
+.fp .fp-stops button:last-child { text-align: right; }
+.fp .fp-stops button[aria-pressed="true"] { color: #ffda9d; font-weight: 700; }
+.fp footer { margin: 12px 0; }
+.fp .fp-use { margin-left: auto; }
+.fp textarea { width: 100%; font: 12px/1.5 ui-monospace, monospace; padding: 8px; border-radius: 6px; }
+.fp p { margin: 10px 0; }
+@media (max-width: 500px) { .fp { padding: 8px; font-size: 13px; }
+  .fp footer.fp-bar { display: grid; grid-template-columns: repeat(2, 1fr); } .fp .fp-use { margin-left: 0; }
+  .fp .fp-overlay { bottom: 7px; padding: 6px 12px 4px; } .fp button { padding: 8px; } }
+</style>
+<main id="facade-preview" class="fp">Façade</main>
+<template id="facade-controls">
+  <header class="fp-bar">
+    <strong>Façade</strong><small class="fp-state" aria-live="polite"></small>
+    <select><option value="1"></option><option value="2">2×</option><option value="4">4×</option></select>
+  </header>
+  <figure>
+    <div class="fp-viewport" tabindex="0"><div class="fp-pixels"></div></div>
+    <div class="fp-overlay">
+      <label><span></span><output></output></label>
+      <input type="range" min="0" max="200" value="100" step="1">
+      <div class="fp-stops"></div>
+    </div>
+  </figure>
+  <footer class="fp-bar">
+    <button class="fp-before"></button><button class="fp-reset"></button>
+    <button class="fp-hide"></button><button class="fp-use"></button>
+  </footer>
+  <p class="fp-note"></p>
+  <div class="fp-reply" hidden><textarea readonly rows="4"></textarea>
+    <button class="fp-copy"></button> <small role="status"></small>
+  </div>
+</template>
+<script id="facade-data" type="application/json">@DATA@</script>
+<script nonce="@NONCE@">
+(() => {
+  "use strict";
+  function check(valid) {
+    if (!valid) throw new Error("Incompatible Façade previews");
+  }
+  const identifier = x => typeof x === "string" && /^[\w.-]{1,128}$/.test(x);
+  const revision = x => Number.isSafeInteger(x) && x >= 0;
+  const label = x => typeof x === "string" && x.trim().length && x.length <= 120;
+  function validate({meta, axes, pictures, size, blend}) {
+    check(blend?.kind === "tone-color" && blend.aligned === true);
+    check([meta.session, meta.project, meta.frame].every(identifier) && label(meta.area));
+    check(revision(meta.version) && revision(meta.baseRevision));
+    check(Array.isArray(axes) && axes.length === 1);
+    const axis = axes[0], stops = axis.values;
+    check(label(axis.label) && Array.isArray(stops) && stops.length === 3);
+    check(stops.every(Number.isFinite) && stops.every(x => Math.abs(x) <= 1e6));
+    check(stops[0] < stops[1] && stops[1] < stops[2] && axis.recommended === stops[1]);
+    check(axis.discrete !== true && axis.continuous !== false);
+    check(Array.isArray(size) && size.length === 2 && size.every(x => Number.isInteger(x) && x > 0 && x <= 1536));
+    check(Array.isArray(pictures) && pictures.length === 4 && pictures[0].revision === meta.baseRevision);
+    check(new Set(pictures.map(p => p.revision)).size === 4 && identifier(pictures[0].geometry));
+    for (const [i, p] of pictures.entries()) {
+      check(revision(p.revision) && p.geometry === pictures[0].geometry);
+      check(Array.isArray(p.values) && p.values.length === (i ? 1 : 0));
+      check(typeof p.image === "string" && p.image.startsWith("/9j/") && p.image.length < 1e6);
+      for (const key of ["project", "frame", "baseRevision"]) check(!(key in p) || p[key] === meta[key]);
+    }
+    const ordered = stops.map(x => pictures.find(p => p.values[0] === x));
+    check(ordered.every(Boolean) && new Set(ordered.map(p => p.image)).size === 3);
+    return [pictures[0], ...ordered];
+  }
+
+  // Keep the three decoded textures resident. Blend adjacent sRGB display codes
+  // at preview resolution. Full-precision editor pixels never enter this viewer.
+  function webgl(canvas, images) {
+    const gl = canvas.getContext("webgl2", {alpha:false, antialias:false, depth:false,
+      preserveDrawingBuffer:true, failIfMajorPerformanceCaveat:true});
+    check(gl && !gl.isContextLost() &&
+          Math.max(canvas.width, canvas.height) <= gl.getParameter(gl.MAX_TEXTURE_SIZE));
+    const program = gl.createProgram();
+    function attach(type, code) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, "#version 300 es\n" + code);
+      gl.compileShader(shader);
+      check(gl.getShaderParameter(shader, gl.COMPILE_STATUS));
+      gl.attachShader(program, shader);
+      gl.deleteShader(shader);
+    }
+    attach(gl.VERTEX_SHADER, `
+      void main() {
+        vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+        gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+      }`);
+    attach(gl.FRAGMENT_SHADER, `
+      precision highp float;
+      uniform highp sampler2D first, second;
+      uniform float fraction;
+      out vec4 color;
+      void main() {
+        ivec2 p = ivec2(gl_FragCoord.xy);
+        p.y = textureSize(first, 0).y - 1 - p.y;
+        color = mix(texelFetch(first, p, 0), texelFetch(second, p, 0), fraction);
+      }`);
+    gl.linkProgram(program);
+    check(gl.getProgramParameter(program, gl.LINK_STATUS));
+    gl.useProgram(program);
+    gl.disable(gl.DITHER);
+    const uniforms = ["first", "second", "fraction"].map(s => gl.getUniformLocation(program, s));
+    images.forEach((image, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    });
+    check(gl.getError() === gl.NO_ERROR && !gl.isContextLost());
+    return (index, fraction) => {
+      check(!gl.isContextLost());
+      gl.uniform1i(uniforms[0], index);
+      gl.uniform1i(uniforms[1], index + 1);
+      gl.uniform1f(uniforms[2], fraction);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+  }
+
+  function cpu(canvas, images) {
+    const ctx = canvas.getContext("2d", {alpha:false, willReadFrequently:true});
+    check(ctx);
+    const {width, height} = canvas;
+    const rgb = images.map(image => {
+      ctx.drawImage(image, 0, 0);
+      return ctx.getImageData(0, 0, width, height).data;
+    });
+    const frame = ctx.createImageData(width, height);
+    return (index, fraction) => {
+      const a = rgb[index], b = rgb[index + 1], out = frame.data;
+      const w = Math.round(fraction * 100);
+      for (let i = 0; i < out.length; i++) out[i] = (a[i] * (100 - w) + b[i] * w) / 100;
+      ctx.putImageData(frame, 0, 0);
+    };
+  }
+
+  async function mount(root, data, onChoose) {
+    const ordered = validate(data);
+    const {meta, size, axes} = data, axis = axes[0], stops = axis.values;
+    const ru = data.lang === "ru";
+    const t = (en, russian) => ru ? russian : en;
+    const images = await Promise.all(ordered.map(async p => {
+      const img = new Image();
+      img.src = "data:image/jpeg;base64," + p.image;
+      img.draggable = false;
+      await img.decode();
+      check(img.naturalWidth === size[0] && img.naturalHeight === size[1]);
+      return img;
+    }));
+    root.replaceChildren(document.getElementById("facade-controls").content.cloneNode(true));
+    root.classList.add("fp");
+    root.lang = ru ? "ru" : "en";
+    root.style.setProperty("--shape", size.join(" / "));
+    root.style.setProperty("--natural", size[0] + "px");
+    root.style.setProperty("--fit", Math.max(34, 72 * size[0] / size[1]) + "vh");
+    const $ = selector => root.querySelector(selector);
+    const pixels = $(".fp-pixels"), viewport = $(".fp-viewport"), range = $("input");
+    const before = $(".fp-before"), hide = $(".fp-hide"), reply = $(".fp-reply"), output = $("textarea");
+    const status = $('[role="status"]'), zoom = $("select");
+    const original = t("Original", "Исходник"), recommended = t("Recommended", "Рекомендация");
+    let comparing = false, drawing, canvas, pending = 0, choice;
+    for (const img of images) {
+      img.alt = axis.label;
+      img.hidden = true;
+      pixels.append(img);
+    }
+    function surface() {
+      const c = document.createElement("canvas");
+      c.width = size[0]; c.height = size[1]; c.hidden = true;
+      c.setAttribute("aria-label", axis.label);
+      return c;
+    }
+    function fallback() {
+      if (root.dataset.backend === "cpu") return;
+      const next = surface();
+      drawing = cpu(next, images.slice(1));
+      canvas.replaceWith(next);
+      canvas = next;
+      root.dataset.backend = "cpu";
+    }
+    canvas = surface();
+    pixels.append(canvas);
+    root.dataset.backend = "webgl2";
+    try {
+      drawing = webgl(canvas, images.slice(1));
+      canvas.addEventListener("webglcontextlost", event => {
+        event.preventDefault();
+        if (root.contains(pixels)) {
+          fallback();
+          show();
+        }
+      }, {once:true});
+    } catch { fallback(); }
+    function show() {
+      if (!root.contains(pixels)) return;
+      cancelAnimationFrame(pending);
+      pending = 0;
+      const step = Number(range.value), index = step < 100 ? 0 : 1;
+      const fraction = (step - 100 * index) / 100;
+      const estimate = !comparing && step % 100 !== 0;
+      const exact = comparing ? 0 : 1 + step / 100;
+      const value = estimate ? Number((stops[index] + fraction * (stops[index+1] - stops[index])).toPrecision(12))
+                             : stops[step / 100];
+      if (estimate) {
+        try { drawing(index, fraction); }
+        catch { fallback(); drawing(index, fraction); }
+      }
+      // Exact stops and the before image always use the decoded JPEG directly.
+      images.forEach((img, i) => img.hidden = i !== exact);
+      canvas.hidden = !estimate;
+      root.dataset.approximate = String(estimate);
+      const state = comparing ? original : estimate ? t("Approximate", "Приблизительно") :
+        (step === 100 ? recommended : t("Preview", "Превью")) + " · r" + ordered[exact].revision;
+      $(".fp-state").textContent = state;
+      $("output").textContent = comparing ? original : (estimate ? "≈ " : "") + value;
+      range.setAttribute("aria-valuetext", $("output").textContent);
+      before.textContent = comparing ? t("Back to edit", "К обработке") : original;
+      before.setAttribute("aria-pressed", String(comparing));
+      buttons.forEach((btn, i) => btn.setAttribute("aria-pressed", String(!comparing && i * 100 === step)));
+      reply.hidden = true; output.value = ""; status.textContent = "";
+      choice = {...meta, revision:estimate ? null : ordered[exact].revision,
+                original:comparing, values:comparing ? [] : [{label:axis.label, value}],
+                ...(estimate ? {approximate:true} : {})};
+    }
+    $("label span").textContent = axis.label;
+    range.setAttribute("aria-label", axis.label);
+    range.oninput = () => {
+      comparing = false;
+      reply.hidden = true; output.value = "";
+      if (!pending) pending = requestAnimationFrame(show);
+    };
+    const buttons = stops.map((v, i) => {
+      const button = document.createElement("button");
+      button.textContent = v;
+      button.onclick = () => { range.value = i * 100; comparing = false; show(); };
+      $(".fp-stops").append(button);
+      return button;
+    });
+    function marks(hidden) {
+      $(".fp-overlay").hidden = hidden;
+      hide.textContent = hidden ? t("Show controls", "Показать отметки") : t("Hide controls", "Скрыть отметки");
+    }
+    hide.onclick = () => marks(!$(".fp-overlay").hidden);
+    before.onclick = () => { comparing = !comparing; show(); };
+    $(".fp-reset").textContent = recommended;
+    $(".fp-reset").onclick = () => { range.value = 100; comparing = false; marks(false); show(); };
+    zoom.setAttribute("aria-label", t("Zoom", "Масштаб"));
+    zoom.options[0].textContent = t("Fit", "Целиком");
+    zoom.onchange = () => {
+      const x = (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth;
+      const y = (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight;
+      pixels.style.width = Number(zoom.value) * 100 + "%";
+      viewport.scrollLeft = x * viewport.scrollWidth - viewport.clientWidth / 2;
+      viewport.scrollTop = y * viewport.scrollHeight - viewport.clientHeight / 2;
+    };
+    $(".fp-note").textContent = t("Preview only. Paste your choice into chat. Nothing is saved here.",
+      "Это проба. Вставьте выбор в чат. Здесь правки не сохраняются.");
+    $(".fp-use").textContent = t("Choose this", "Вот так");
+    $(".fp-use").onclick = () => {
+      if (pending) show();
+      output.value = JSON.stringify(choice);
+      reply.hidden = false; output.focus(); output.select();
+      if (onChoose) onChoose(JSON.parse(output.value));
+    };
+    output.setAttribute("aria-label", t("Choice", "Выбор"));
+    $(".fp-copy").textContent = t("Copy", "Скопировать");
+    $(".fp-copy").onclick = async () => {
+      const text = output.value;
+      if (!text) return;
+      let copied = false;
+      try { await navigator.clipboard.writeText(text); copied = true; } catch {}
+      if (output.value !== text) return;
+      if (!copied) { output.focus(); output.select(); }
+      status.textContent = copied ? t("Copied", "Скопировано") : t("Copy the selected text", "Скопируйте выделенный текст");
+    };
+    marks(false);
+    show();
+    root.dataset.ready = "true";
+  }
+  window.FacadePreview = Object.freeze({mount});
+  const root = document.getElementById("facade-preview");
+  async function start() {
+    const data = JSON.parse(document.getElementById("facade-data").textContent);
+    document.documentElement.lang = data.lang === "ru" ? "ru" : "en";
+    await mount(root, data);
+  }
+  start().catch(() => {
+    root.dataset.ready = "false";
+    root.textContent = document.documentElement.lang === "ru"
+      ? "Не удалось открыть сопоставимые превью." : "Unable to open matching previews.";
+  });
+})();
+</script>
+</html>

@@ -20,6 +20,8 @@ class PackageTests(unittest.TestCase):
                     entry = (skill / 'SKILL.md').read_text()
                     self.assertTrue(entry.startswith((shared / 'SKILL.md').read_text()))
                     self.assertIn('[host instructions](host.md)', entry)
+                    for asset in ('assets/preview.html', 'references/preview.md'):
+                        self.assertEqual((skill / asset).read_bytes(), (shared / asset).read_bytes())
                     for rule in ('brief=met', 'craft=ready', 'optional fine-tuning'):
                         self.assertIn(rule, entry)
                     host_text = (skill / 'host.md').read_text()
@@ -63,6 +65,8 @@ assert not any(name.startswith('facade_processing') for name in sys.modules)
                 manifest = json.loads((package / f'.{host}-plugin/plugin.json').read_text())
                 self.assertEqual(manifest['license'], 'MIT')
                 self.assertTrue((package / 'skills/facade-setup/SKILL.md').is_file())
+                viewer = Path('skills/facade-photo-editor/assets/preview.html')
+                self.assertEqual((package / viewer).read_bytes(), (asset_root() / viewer).read_bytes())
                 self.assertTrue((package / 'docs/installation.md').is_file())
                 self.assertEqual((package / 'skills/facade-photo-editor/host.md').read_bytes(),
                                  (asset_root() / 'hosts' / f'{host}.md').read_bytes())
